@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinWise (ফিনওয়াইজ) – খরচের হিসাব ও বাজেট অ্যাপ | অ্যান্ড্রয়েড</title>
+<meta name="description" content="টাকার হিসাব রাখার ফ্রি ও প্রাইভেট অ্যাপ। আয়-খরচ, বাজেট, সঞ্চয়ের লক্ষ্য, লোন, ডিপিএস ও বিলের হিসাব রাখুন — সম্পূর্ণ অফলাইনে, বাংলা ও ইংরেজিতে।">
+<meta name="keywords" content="FinWise, ফিনওয়াইজ, হিসাব অ্যাপ, খরচের হিসাব, আয় ব্যয়ের হিসাব, টাকার হিসাব, দৈনিক খরচের হিসাব, বাজেট অ্যাপ, সঞ্চয়ের অ্যাপ, ডিপিএস হিসাব, লোনের কিস্তি, ইএমআই হিসাব, বিকাশ হিসাব, বিল রিমাইন্ডার, বাংলা ফাইন্যান্স অ্যাপ, অফলাইন হিসাব অ্যাপ">
+<meta name="author" content="Mohammad Ali">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0A0E1A">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://mohammadalihera.github.io/finwise/bn/">
+<link rel="alternate" hreflang="en" href="https://mohammadalihera.github.io/finwise/">
+<link rel="alternate" hreflang="bn" href="https://mohammadalihera.github.io/finwise/bn/">
+<link rel="alternate" hreflang="x-default" href="https://mohammadalihera.github.io/finwise/">
+
+<!-- Social previews -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FinWise">
+<meta property="og:title" content="FinWise – প্রতিটি টাকার হিসাব, প্রতিটি স্বপ্নের সঞ্চয়">
+<meta property="og:description" content="অ্যান্ড্রয়েডের জন্য ফ্রি ও প্রাইভেট হিসাব অ্যাপ: খরচ, বাজেট, সঞ্চয়ের লক্ষ্য, লোন, ডিপিএস, বিল ও ধার-দেনা — সম্পূর্ণ অফলাইনে, বাংলায়।">
+<meta property="og:url" content="https://mohammadalihera.github.io/finwise/bn/">
+<meta property="og:image" content="https://mohammadalihera.github.io/finwise/assets/og-image.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="FinWise অ্যাপ: ওয়ালেট, বাজেট, লক্ষ্য ও বিশ্লেষণ">
+<meta property="og:locale" content="bn_BD">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FinWise – প্রতিটি টাকার হিসাব, প্রতিটি স্বপ্নের সঞ্চয়">
+<meta name="twitter:description" content="অ্যান্ড্রয়েডের জন্য ফ্রি ও প্রাইভেট হিসাব অ্যাপ — সম্পূর্ণ অফলাইনে, বাংলায়।">
+<meta name="twitter:image" content="https://mohammadalihera.github.io/finwise/assets/og-image.jpg">
+
+<!-- Icons -->
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+<!-- Fonts: Plus Jakarta Sans (the app's typeface) + Noto Sans Bengali for Bangla and the ৳ sign -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="preload" as="image" href="../assets/phone-home.webp" imagesrcset="../assets/phone-home-sm.webp 400w, ../assets/phone-home.webp 801w" imagesizes="(max-width: 600px) 270px, 360px">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "@id": "https://mohammadalihera.github.io/finwise/bn/#app",
+      "name": "FinWise",
+      "alternateName": "ফিনওয়াইজ: খরচের হিসাব ও বাজেট অ্যাপ",
+      "description": "FinWise অ্যান্ড্রয়েডের জন্য একটি ফ্রি ও প্রাইভেট পার্সোনাল ফাইন্যান্স অ্যাপ। আয়-খরচের হিসাব রাখুন, ব্যাংক, ক্যাশ ও বিকাশ-নগদের মতো মোবাইল ওয়ালেট সামলান, মাসিক বাজেট করুন, লক্ষ্য ধরে সঞ্চয় করুন, ধার দেওয়া-নেওয়া, লোনের কিস্তি, ডিপিএস ও মাসিক বিলের হিসাব রাখুন, সঙ্গে চার্ট, রিপোর্ট ও ব্যাকআপ। সম্পূর্ণ অফলাইনে, বাংলা ও ইংরেজিতে চলে।",
+      "url": "https://mohammadalihera.github.io/finwise/bn/",
+      "image": "https://mohammadalihera.github.io/finwise/assets/icon-512.png",
+      "screenshot": [
+        "https://mohammadalihera.github.io/finwise/assets/shot-home.webp",
+        "https://mohammadalihera.github.io/finwise/assets/shot-add.webp",
+        "https://mohammadalihera.github.io/finwise/assets/shot-budget.webp",
+        "https://mohammadalihera.github.io/finwise/assets/shot-goals.webp",
+        "https://mohammadalihera.github.io/finwise/assets/shot-analytics.webp",
+        "https://mohammadalihera.github.io/finwise/assets/shot-wallets.webp",
+        "https://mohammadalihera.github.io/finwise/assets/shot-lent.webp",
+        "https://mohammadalihera.github.io/finwise/assets/shot-bills.webp"
+      ],
+      "operatingSystem": "Android",
+      "applicationCategory": "FinanceApplication",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.ali.finwise",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.ali.finwise",
+      "inLanguage": ["bn", "en"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BDT" },
+      "author": { "@type": "Person", "name": "Mohammad Ali", "email": "finwise20@gmail.com" },
+      "featureList": [
+        "ক্যালকুলেটর কিপ্যাডসহ আয়-খরচের হিসাব",
+        "একাধিক ওয়ালেট: ব্যাংক, ক্যাশ, ক্রেডিট কার্ড, সঞ্চয়, মোবাইল ওয়ালেট (বিকাশ, নগদ), বিনিয়োগ ও ডিজিটাল ওয়ালেট",
+        "ক্যাটাগরি অনুযায়ী মাসিক বাজেট ও সতর্কতা",
+        "মাইলফলকসহ সঞ্চয়ের লক্ষ্য",
+        "রিমাইন্ডারসহ ধার দেওয়া-নেওয়ার হিসাব",
+        "কিস্তির তালিকাসহ লোন ও ইএমআই ট্র্যাকার",
+        "ডিপিএস কিস্তির হিসাব",
+        "বিল ও বেতনের রিমাইন্ডার",
+        "আয় বনাম খরচের চার্ট ও ক্যাটাগরি অনুযায়ী খরচ",
+        "বছরের তুলনা, নিট সম্পদ, ক্যাশ ফ্লো পূর্বাভাস ও খরচের হিটম্যাপ",
+        "পিডিএফ রিপোর্ট ও সিএসভি এক্সপোর্ট",
+        "পূর্ণ ব্যাকআপ ও রিস্টোর, Monefy থেকে ইমপোর্ট",
+        "সম্পূর্ণ অফলাইন, কোনো অ্যাকাউন্ট লাগে না",
+        "বাংলা ও ইংরেজি, ৯০টির বেশি মুদ্রা, লাইট ও ডার্ক থিম"
+      ],
+      "privacyPolicy": "https://mohammadalihera.github.io/finwise/privacy-policy/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mohammadalihera.github.io/finwise/bn/#website",
+      "name": "FinWise",
+      "url": "https://mohammadalihera.github.io/finwise/bn/",
+      "inLanguage": "bn"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "bn",
+      "mainEntity": [
+        { "@type": "Question", "name": "FinWise কি ফ্রি?",
+          "acceptedAnswer": { "@type": "Answer", "text": "হ্যাঁ। Google Play থেকে FinWise বিনামূল্যে ডাউনলোড করা যায়, আর সব ফিচারই অন্তর্ভুক্ত: বাজেট, লক্ষ্য, বিশ্লেষণ, লোন, ডিপিএস, রিপোর্ট ও ব্যাকআপ। কোনো বিজ্ঞাপন নেই।" } },
+        { "@type": "Question", "name": "FinWise চালাতে কি ইন্টারনেট লাগে?",
+          "acceptedAnswer": { "@type": "Answer", "text": "না। FinWise সম্পূর্ণ অফলাইনে চলে। অ্যাপটি ইন্টারনেট পারমিশনই চায় না, তাই নেটওয়ার্ক থাকুক বা না থাকুক, সবখানে একইভাবে কাজ করে।" } },
+        { "@type": "Question", "name": "আমার আর্থিক তথ্য কোথায় থাকে? এটা কি নিরাপদ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "আপনি যা লেখেন, সবই থাকে শুধু আপনার ফোনে। কোনো অ্যাকাউন্ট, ক্লাউড সার্ভার বা ট্র্যাকিং নেই, তাই অন্য কেউ আপনার তথ্য দেখতে পারে না। যখন খুশি ব্যাকআপ ফাইল এক্সপোর্ট করে রাখতে পারেন।" } },
+        { "@type": "Question", "name": "FinWise কি বাংলায় ব্যবহার করা যায়?",
+          "acceptedAnswer": { "@type": "Answer", "text": "হ্যাঁ। FinWise পুরোপুরি বাংলা ও ইংরেজিতে পাওয়া যায়। সেটিংস থেকে যেকোনো সময় ভাষা বদলাতে পারেন, আর সাথে সাথে প্রতিটি স্ক্রিন, মেনু ও নোটিফিকেশন বদলে যায়।" } },
+        { "@type": "Question", "name": "FinWise কোন কোন মুদ্রা সমর্থন করে?",
+          "acceptedAnswer": { "@type": "Answer", "text": "৯০টির বেশি মুদ্রা, যার মধ্যে আছে বাংলাদেশি টাকা, মার্কিন ডলার, ইউরো, ব্রিটিশ পাউন্ড, ভারতীয় রুপি, সৌদি রিয়াল, আমিরাতি দিরহাম ও মালয়েশিয়ান রিংগিত। প্রথমবার খুললে FinWise আপনার দেশের মুদ্রা বেছে নেয়, পরে যেকোনো সময় বদলানো যায়।" } },
+        { "@type": "Question", "name": "বিকাশ, নগদ বা অন্য মোবাইল ওয়ালেটের হিসাব রাখা যায়?",
+          "acceptedAnswer": { "@type": "Answer", "text": "হ্যাঁ। ব্যাংক অ্যাকাউন্ট, ক্যাশ, ক্রেডিট কার্ড, সঞ্চয়, বিনিয়োগ ও ডিজিটাল ওয়ালেটের পাশাপাশি এগুলো মোবাইল ওয়ালেট হিসেবে যোগ করুন, আর এক ওয়ালেট থেকে আরেকটিতে টাকা ট্রান্সফার করুন।" } },
+        { "@type": "Question", "name": "নতুন ফোনে FinWise-এর তথ্য কীভাবে নেব?",
+          "acceptedAnswer": { "@type": "Answer", "text": "এক্সপোর্ট ও ইমপোর্ট খুলে সব ডেটা এক্সপোর্ট-এ চাপ দিন, তারপর ব্যাকআপ ফাইলটি Google Drive বা ইমেইলের মতো নিরাপদ কোথাও রাখুন। নতুন ফোনে FinWise ইনস্টল করে ইমপোর্ট ট্যাবে গিয়ে সেই ফাইলটি বেছে নিন।" } },
+        { "@type": "Question", "name": "Monefy থেকে কি FinWise-এ আসা যায়?",
+          "acceptedAnswer": { "@type": "Answer", "text": "হ্যাঁ। Monefy-এর সেটিংস থেকে ডেটা ব্যাকআপ তৈরি করুন, তারপর FinWise-এর এক্সপোর্ট ও ইমপোর্ট স্ক্রিনে সেই ফাইলটি বেছে নিন। FinWise আপনার অ্যাকাউন্ট, ক্যাটাগরি, লেনদেন ও ট্রান্সফার নিয়ে আসবে। Monefy তার ব্যাকআপে বাজেট রাখে না, তাই বাজেটগুলো FinWise-এ আবার সেট করে নিন।" } },
+        { "@type": "Question", "name": "FinWise-এ ডিপিএসের হিসাব কীভাবে রাখা হয়?",
+          "acceptedAnswer": { "@type": "Answer", "text": "ডিপিএস (ডিপোজিট পেনশন স্কিম) হলো ব্যাংকের একটি সঞ্চয় স্কিম, যেখানে প্রতি মাসে নির্দিষ্ট কিস্তি জমা দিয়ে মেয়াদ শেষে মুনাফাসহ টাকা ফেরত পাওয়া যায়। FinWise প্রতিটি কিস্তির হিসাব রাখে, কিস্তির আগের দিন মনে করিয়ে দেয়, কোনো কিস্তি বাদ পড়লে সতর্ক করে, আর দেখায় মেয়াদপূর্তিতে কত পাবেন।" } },
+        { "@type": "Question", "name": "FinWise কি আইফোনে পাওয়া যায়?",
+          "acceptedAnswer": { "@type": "Answer", "text": "FinWise বর্তমানে Google Play-তে অ্যান্ড্রয়েড ফোনের জন্য পাওয়া যায়।" } }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+/* ── Theme tokens ──────────────────────────────────────
+   Dark is the default (the app's own default). Light is switched on by the
+   header toggle, a plain checkbox (#theme-switch), via :has(). */
+:root{
+  color-scheme:dark;
+  --bg:#0A0E1A; --bg2:#0D1222; --card:#131829; --elev:#1A2035; --input:#1E2640;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --text:#F4F6FA; --text-2:#C9D0DC; --muted:#9AA4B6; --dim:#707A8E;
+  --teal:#00E5AA; --teal-text:#00E5AA; --teal-soft:rgba(0,229,170,.12); --violet-text:#A78BFA;
+  /* How much of each vivid accent survives in text: 100% on navy, mixed
+     toward navy on light surfaces so headings and labels stay readable. */
+  --tone-head:100%; --tone-text:100%;
+  --brand-a:#00E5AA; --brand-b:#22D3EE; --stat-a:#FFFFFF; --stat-b:#B9C2D3;
+  --header-bg:rgba(10,14,26,.78); --glass:rgba(19,24,41,.86); --knob:#2E3754; --sun:#FFC043;
+  --ghost:rgba(255,255,255,.03); --ghost-hover:rgba(255,255,255,.07); --subtle:rgba(255,255,255,.025);
+  --dot:rgba(255,255,255,.07); --ring:rgba(255,255,255,.07); --ring-track:rgba(255,255,255,.08);
+  --band:linear-gradient(180deg,rgba(19,24,41,.7),rgba(10,14,26,.4));
+  --card-shadow:none; --float-shadow:0 20px 40px -18px rgba(0,0,0,.7); --shot-shadow:0 24px 50px -24px rgba(0,0,0,.8);
+  --scroll:#2A3350;
+  /* Latin glyphs come from Plus Jakarta Sans; Bengali ones (and ৳) fall through to Noto Sans Bengali. */
+  --font:"Plus Jakarta Sans","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --bn:var(--font);
+  --maxw:1180px;
+  --gutter:24px;
+}
+:root:has(#theme-switch:checked){
+  color-scheme:light;
+  --bg:#F2F4F8; --bg2:#FFFFFF; --card:#FFFFFF; --elev:#FFFFFF; --input:#E4E8F0;
+  --line:rgba(11,16,32,.09); --line2:rgba(11,16,32,.15);
+  --text:#0B1020; --text-2:#2F3849; --muted:#535D6E; --dim:#5F6979;
+  --teal-text:#007A52; --teal-soft:rgba(0,168,132,.12); --violet-text:#6D28D9;
+  --tone-head:62%; --tone-text:50%;
+  --brand-a:#00A37F; --brand-b:#0891B2; --stat-a:#0B1020; --stat-b:#3A4A6B;
+  --header-bg:rgba(242,244,248,.84); --glass:rgba(255,255,255,.95); --knob:#FFFFFF; --sun:#B26A00;
+  --ghost:rgba(255,255,255,.7); --ghost-hover:#FFFFFF; --subtle:#F7F9FC;
+  --dot:rgba(11,16,32,.08); --ring:rgba(11,16,32,.09); --ring-track:rgba(11,16,32,.09);
+  --band:linear-gradient(180deg,#FFFFFF,rgba(255,255,255,.55));
+  --card-shadow:0 1px 2px rgba(11,16,32,.04),0 10px 30px -14px rgba(11,16,32,.16);
+  --float-shadow:0 18px 40px -16px rgba(11,16,32,.3); --shot-shadow:0 24px 48px -22px rgba(11,16,32,.45);
+  --scroll:#C3CAD6;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+:lang(bn){font-family:var(--bn)}
+:focus-visible{outline:2px solid var(--teal-text);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--teal);color:#0A0E1A;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+.icon{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── Gradient text + pills ─────────────────────────── */
+.grad{background:linear-gradient(92deg,color-mix(in srgb,var(--a1,#00E5AA) var(--tone-head),#0B1020),color-mix(in srgb,var(--a2,#22D3EE) var(--tone-head),#0B1020));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--a1,#00E5AA) var(--tone-text),#0B1020);border:1px solid color-mix(in srgb,var(--a1,#00E5AA) 38%,transparent);background:color-mix(in srgb,var(--a1,#00E5AA) 9%,transparent)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+
+/* ── Buttons ───────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:700;font-size:1rem;text-decoration:none;transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--teal);color:#0A0E1A;box-shadow:0 8px 28px -8px rgba(0,229,170,.55)}
+.btn-primary:hover{background:#2bf0bd}
+.btn-ghost{color:var(--text);border:1px solid var(--line2);background:var(--ghost)}
+.btn-ghost:hover{border-color:color-mix(in srgb,var(--text) 30%,transparent);background:var(--ghost-hover)}
+.play-badge{display:inline-block;border-radius:12px;transition:transform .15s ease}
+.play-badge:hover{transform:translateY(-1px)}
+.play-badge img{height:56px;width:auto}
+
+/* ── Header ────────────────────────────────────────── */
+.site-header{position:sticky;top:0;z-index:50;background:var(--header-bg);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:22px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:1.3rem;letter-spacing:-.02em;color:var(--text)}
+.brand img{width:38px;height:38px;border-radius:10px}
+.brand b{font-weight:800;background:linear-gradient(92deg,var(--brand-a),var(--brand-b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:26px;margin-left:auto;margin-right:6px}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+.nav-links a:hover{color:var(--text)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:.92rem}
+
+/* Theme switch: a real checkbox (keyboard + screen-reader friendly) drawn as a sun/moon track. */
+.theme-input{position:absolute;width:1px;height:1px;opacity:0;margin:0;pointer-events:none}
+.theme-toggle{position:relative;display:inline-flex;align-items:center;justify-content:space-between;flex:none;width:72px;height:38px;padding:0 9px;border-radius:999px;background:var(--input);border:1px solid var(--line2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.theme-toggle:hover{border-color:color-mix(in srgb,var(--text) 28%,transparent)}
+.theme-toggle .knob{position:absolute;top:3px;left:3px;width:30px;height:30px;border-radius:50%;background:var(--knob);box-shadow:0 2px 8px rgba(0,0,0,.28);transform:translateX(34px);transition:transform .25s ease}
+.theme-toggle .icon{position:relative;width:18px;height:18px;color:var(--muted);transition:color .25s ease}
+.theme-toggle .i-moon{color:var(--text)}
+:root:has(#theme-switch:checked) .theme-toggle .knob{transform:translateX(0);box-shadow:0 2px 6px rgba(11,16,32,.2)}
+:root:has(#theme-switch:checked) .theme-toggle .i-sun{color:var(--sun)}
+:root:has(#theme-switch:checked) .theme-toggle .i-moon{color:var(--muted)}
+:root:has(#theme-switch:focus-visible) .theme-toggle{outline:2px solid var(--teal-text);outline-offset:3px}
+
+/* Language switch: two plain links (EN | বাংলা), the current page highlighted. */
+.lang-switch{display:inline-flex;align-items:center;gap:2px;flex:none;height:38px;padding:3px;border-radius:999px;background:var(--input);border:1px solid var(--line2)}
+.lang-switch a{display:grid;place-items:center;height:30px;min-width:40px;padding:0 11px;border-radius:999px;font-size:.84rem;font-weight:700;line-height:1;text-decoration:none;color:var(--muted);transition:color .2s ease,background .2s ease}
+.lang-switch a[lang="bn"]{font-weight:600;font-size:.88rem}
+.lang-switch a:hover{color:var(--text)}
+.lang-switch a[aria-current="page"]{background:var(--knob);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.28)}
+:root:has(#theme-switch:checked) .lang-switch a[aria-current="page"]{box-shadow:0 2px 6px rgba(11,16,32,.2)}
+
+/* ── Hero ──────────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;padding:72px 0 0}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(640px 420px at 12% -4%,rgba(0,229,170,.17),transparent 62%),
+    radial-gradient(720px 520px at 88% 26%,rgba(139,92,246,.17),transparent 62%),
+    radial-gradient(520px 380px at 60% 100%,rgba(59,130,246,.12),transparent 65%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:30px 30px;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 75%);mask-image:linear-gradient(180deg,#000 0%,transparent 75%)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero-copy{padding-bottom:72px}
+.hero h1{font-size:clamp(2.6rem,1.4rem + 4.4vw,4.6rem);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:22px 0 22px}
+.hero h1 .grad{--a1:#00E5AA;--a2:#22D3EE}
+.lead{font-size:clamp(1.05rem,.98rem + .35vw,1.22rem);color:var(--muted);max-width:560px}
+.lead strong{color:var(--text);font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:32px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;color:var(--muted);font-size:.93rem;font-weight:500}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust .icon{width:18px;height:18px;color:var(--teal-text);stroke-width:2.4}
+
+.hero-visual{position:relative;display:flex;justify-content:center;align-self:end;min-height:560px}
+/* Light theme: the dark app screens stand on a navy display stage. */
+:root:has(#theme-switch:checked) .hero-visual::before{content:"";position:absolute;left:2%;right:2%;top:48px;bottom:0;border-radius:36px 36px 0 0;
+  background:radial-gradient(60% 45% at 50% 55%,rgba(0,229,170,.22),transparent 70%),linear-gradient(180deg,#1A2035,#0B1020 90%);box-shadow:0 30px 60px -30px rgba(11,16,32,.5)}
+.rings{position:absolute;left:50%;top:46%;width:0;height:0;pointer-events:none}
+.rings span{position:absolute;border-radius:50%;border:1px solid var(--ring);transform:translate(-50%,-50%)}
+.rings span:nth-child(1){width:440px;height:440px}
+.rings span:nth-child(2){width:640px;height:640px;opacity:.7}
+.rings span:nth-child(3){width:860px;height:860px;opacity:.5}
+.stage{position:relative;width:360px;align-self:flex-end}
+.stage::before{content:"";position:absolute;inset:8% -12% 20%;background:radial-gradient(closest-side,rgba(0,229,170,.28),transparent);filter:blur(30px);z-index:-1}
+.stage>.phone{width:100%}
+.float{position:absolute;z-index:2;animation:bob 7s ease-in-out infinite}
+.float.d2{animation-delay:-2.3s}.float.d3{animation-delay:-4.6s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.deco{width:76px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.4))}
+.deco-target{top:4%;left:-92px}
+.deco-transfer{top:44%;left:-120px;width:60px}
+.deco-bell{top:-2%;right:-70px;width:66px}
+.deco-coins{bottom:16%;right:-104px;width:84px}
+.mini{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:18px;padding:14px 16px;box-shadow:var(--float-shadow);font-size:.82rem;line-height:1.35;color:var(--text)}
+.mini-saved{top:20%;right:-150px;display:flex;align-items:center;gap:12px}
+.mini-saved .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--teal-soft);color:var(--teal-text)}
+.mini small{display:block;color:var(--muted);font-size:.78rem}
+.mini strong{font-size:1.15rem;font-weight:700;color:var(--teal-text);letter-spacing:-.01em}
+.mini-goal{bottom:17%;left:-178px;display:flex;align-items:center;gap:13px;padding-right:20px}
+.ring{--p:72;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#8B5CF6 calc(var(--p)*1%),var(--ring-track) 0);flex:none}
+.ring::before{content:"";grid-area:1/1;width:42px;height:42px;border-radius:50%;background:var(--card)}
+.ring span{grid-area:1/1;position:relative;font-weight:700;font-size:.82rem}
+.mini-goal b{display:block;font-size:.95rem;font-weight:700}
+.mini-goal em{font-style:normal;color:var(--violet-text);font-weight:600}
+
+/* ── Stats ─────────────────────────────────────────── */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--band)}
+.stats ul{display:grid;grid-template-columns:repeat(4,1fr)}
+.stats li{padding:30px 20px;text-align:center}
+.stats li+li{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:clamp(1.9rem,1.5rem + 1.4vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;background:linear-gradient(92deg,var(--stat-a),var(--stat-b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{color:var(--muted);font-size:.93rem}
+
+/* ── Sections ──────────────────────────────────────── */
+section{scroll-margin-top:80px}
+.section{padding:112px 0}
+.head{text-align:center;max-width:740px;margin:0 auto 64px}
+.head h2{font-size:clamp(2rem,1.35rem + 2.5vw,3.1rem);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:18px 0 16px}
+.head p{color:var(--muted);font-size:1.08rem}
+
+/* Why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 24px;overflow:hidden;box-shadow:var(--card-shadow)}
+.why li::after{content:"";position:absolute;inset:-1px -1px auto;height:120px;background:radial-gradient(160px 90px at 20% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent);pointer-events:none}
+.badge-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;color:color-mix(in srgb,var(--c) var(--tone-text),#0B1020);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 26%,transparent);margin-bottom:20px}
+.why h3{font-size:1.15rem;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+.why p{color:var(--muted);font-size:.97rem}
+
+/* Feature rows */
+.features{display:grid;gap:120px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.feature.flip .f-visual{order:-1}
+.f-copy h3{font-size:clamp(1.9rem,1.35rem + 2vw,2.75rem);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:20px 0 18px}
+.f-copy>p{color:var(--muted);font-size:1.06rem;margin-bottom:26px}
+.checks{display:grid;gap:14px}
+.checks li{display:flex;gap:14px;align-items:flex-start;color:var(--muted);font-size:.99rem}
+.checks li b{color:var(--text);font-weight:600}
+.checks .tick{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;flex:none;margin-top:1px;color:color-mix(in srgb,var(--a1) var(--tone-text),#0B1020);background:color-mix(in srgb,var(--a1) 15%,transparent)}
+.checks .tick .icon{width:15px;height:15px;stroke-width:2.8}
+/* The phone stages stay navy in both themes: the app screens are dark. */
+.f-visual{--card:#131829;--bg2:#0D1222;position:relative;display:flex;justify-content:center;padding-top:56px;border-radius:30px;border:1px solid var(--line);overflow:hidden;box-shadow:var(--card-shadow);
+  background:var(--card);
+  background:radial-gradient(70% 60% at 50% 70%,color-mix(in srgb,var(--a1) 20%,transparent),transparent 70%),linear-gradient(180deg,color-mix(in srgb,var(--a1) 10%,var(--card)),var(--bg2) 85%)}
+.f-visual::before{content:"";position:absolute;left:50%;top:62%;width:560px;height:560px;border-radius:50%;transform:translate(-50%,-50%);border:1px solid color-mix(in srgb,var(--a1) 22%,transparent);box-shadow:0 0 0 90px color-mix(in srgb,var(--a1) 3%,transparent)}
+.f-visual img{position:relative;width:min(310px,78%)}
+
+/* More tools */
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tools li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px;box-shadow:var(--card-shadow);transition:border-color .2s ease,transform .2s ease}
+.tools li:hover{border-color:color-mix(in srgb,var(--c) 45%,transparent);transform:translateY(-2px)}
+.tools .badge-ic{width:44px;height:44px;border-radius:13px;margin-bottom:16px}
+.tools h3{font-size:1.04rem;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+.tools p{color:var(--muted);font-size:.93rem;line-height:1.55}
+
+/* Bangla band */
+.bangla{position:relative;overflow:hidden;border-radius:32px;border:1px solid var(--line);padding:64px 56px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center;box-shadow:var(--card-shadow);
+  background:radial-gradient(500px 300px at 0% 0%,rgba(0,229,170,.16),transparent 70%),radial-gradient(500px 320px at 100% 100%,rgba(255,77,106,.14),transparent 70%),var(--card)}
+.bangla h2{font-family:var(--bn);font-size:clamp(1.9rem,1.3rem + 2.2vw,2.9rem);line-height:1.25;font-weight:700;margin:18px 0 14px}
+.bangla p{color:var(--muted);font-size:1.06rem}
+.bangla p[lang="bn"]{font-size:1.18rem;color:var(--text-2);margin-bottom:12px}
+.lang-card{justify-self:end;width:100%;max-width:300px;background:var(--bg);border:1px solid var(--line2);border-radius:22px;padding:22px}
+.lang-card small{display:block;font-size:.72rem;letter-spacing:.14em;font-weight:700;color:var(--dim);margin-bottom:12px}
+.lang-opt{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:14px;border:1px solid var(--line);margin-top:10px;font-weight:600}
+.lang-opt span small{display:inline;margin:0;font-size:.82rem;letter-spacing:0;font-weight:500;color:var(--muted)}
+.lang-opt.on{border-color:rgba(0,229,170,.6);background:var(--teal-soft)}
+.lang-opt i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line2)}
+.lang-opt.on i{border:6px solid var(--teal)}
+
+/* Gallery */
+.gallery{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--gutter) 22px;margin:0 calc(var(--gutter)*-1);scrollbar-width:thin;scrollbar-color:var(--scroll) transparent}
+.gallery li{flex:0 0 250px;scroll-snap-align:center}
+@media (min-width:601px){.gallery{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 92%,transparent)}}
+.gallery img{width:100%;border-radius:24px;border:1px solid var(--line2);box-shadow:var(--shot-shadow)}
+.gallery figcaption{text-align:center;color:var(--muted);font-size:.9rem;font-weight:600;margin-top:12px}
+.swipe-hint{display:none;text-align:center;color:var(--dim);font-size:.85rem;margin-top:4px}
+
+/* Privacy */
+.privacy{position:relative;border-radius:32px;padding:1px;background:linear-gradient(135deg,rgba(0,229,170,.55),rgba(139,92,246,.35) 50%,var(--line));box-shadow:var(--card-shadow)}
+.privacy-in{border-radius:31px;background:radial-gradient(600px 300px at 0% 0%,rgba(0,229,170,.12),transparent 70%),var(--bg2);padding:64px 56px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.privacy h2{font-size:clamp(2rem,1.35rem + 2.4vw,3rem);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:18px 0 18px}
+.privacy p{color:var(--muted);font-size:1.06rem}
+.more{display:inline-flex;align-items:center;gap:8px;margin-top:26px;color:var(--teal-text);font-weight:700;text-decoration:none}
+.more:hover{text-decoration:underline}
+.bangla .more{margin-top:14px}
+.promises{display:grid;gap:14px}
+.promises li{display:flex;gap:16px;align-items:flex-start;background:var(--subtle);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.promises .badge-ic{--c:#00E5AA;width:42px;height:42px;border-radius:12px;margin:0}
+.promises b{display:block;font-weight:700;margin-bottom:2px}
+.promises span{color:var(--muted);font-size:.95rem}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.steps li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 26px 28px;counter-increment:s;box-shadow:var(--card-shadow)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-weight:800;font-size:1.1rem;color:#0A0E1A;background:linear-gradient(135deg,#00E5AA,#22D3EE);margin-bottom:20px;box-shadow:0 8px 24px -8px rgba(0,229,170,.6)}
+.steps h3{font-size:1.15rem;font-weight:700;margin-bottom:8px}
+.steps p{color:var(--muted);font-size:.97rem}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--card-shadow);transition:border-color .2s ease}
+.faq details[open]{border-color:var(--line2)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 24px;font-weight:600;font-size:1.04rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:9px;transition:transform .2s ease;
+  background:linear-gradient(var(--teal-text),var(--teal-text)) center/14px 2.5px no-repeat,linear-gradient(var(--teal-text),var(--teal-text)) center/2.5px 14px no-repeat,var(--teal-soft)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 24px 22px;color:var(--muted)}
+
+/* Final CTA */
+.final{text-align:center;position:relative;overflow:hidden;border-radius:32px;border:1px solid var(--line);padding:80px 24px;box-shadow:var(--card-shadow);background:radial-gradient(520px 300px at 50% 0%,rgba(0,229,170,.2),transparent 70%),radial-gradient(500px 300px at 50% 110%,rgba(139,92,246,.18),transparent 70%),var(--card)}
+.final img.app-icon{width:96px;height:96px;margin:0 auto 26px;border-radius:24px;filter:drop-shadow(0 18px 36px rgba(0,229,170,.3))}
+.final h2{font-size:clamp(2rem,1.35rem + 2.5vw,3.1rem);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin-bottom:14px}
+.final p{color:var(--muted);font-size:1.08rem;max-width:560px;margin:0 auto 32px}
+.final .cta-row{justify-content:center;margin-top:0}
+
+/* Footer */
+.site-footer{border-top:1px solid var(--line);margin-top:112px;padding:48px 0 40px;color:var(--muted);font-size:.93rem}
+.foot{display:flex;flex-wrap:wrap;gap:28px 48px;justify-content:space-between;align-items:flex-start}
+.foot .brand{margin-bottom:10px}
+.foot-links{display:flex;flex-wrap:wrap;gap:12px 28px}
+.foot-links a{text-decoration:none}
+.foot-links a:hover{color:var(--text)}
+.copy{margin-top:32px;padding-top:22px;border-top:1px solid var(--line);font-size:.85rem;color:var(--dim)}
+
+/* ── Bangla page ───────────────────────────────────────
+   Bengali script has tall stacked conjuncts and vowel signs: give it more
+   line height, a little less size, and no letter-spacing (tracking breaks
+   the shaping). */
+html[lang="bn"] body{line-height:1.8}
+html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3{letter-spacing:0;font-weight:700}
+html[lang="bn"] .hero h1{font-size:clamp(2.15rem,1.2rem + 3.5vw,3.75rem);line-height:1.3}
+html[lang="bn"] .head h2,html[lang="bn"] .privacy h2,html[lang="bn"] .final h2{font-size:clamp(1.75rem,1.2rem + 2.1vw,2.6rem);line-height:1.35}
+html[lang="bn"] .f-copy h3{font-size:clamp(1.65rem,1.2rem + 1.7vw,2.35rem);line-height:1.35}
+html[lang="bn"] .pill{letter-spacing:0;text-transform:none;font-size:.86rem;font-weight:600}
+html[lang="bn"] .lead,html[lang="bn"] .f-copy>p{line-height:1.85}
+html[lang="bn"] .faq summary{line-height:1.55}
+
+/* ── Responsive ────────────────────────────────────── */
+@media (max-width:1080px){
+  .why,.tools{grid-template-columns:repeat(2,1fr)}
+  .mini-saved{right:-110px}
+  .mini-goal{left:-120px}
+}
+@media (max-width:920px){
+  .nav-links{display:none}
+  .lang-switch{margin-left:auto}
+  .hero{padding-top:48px}
+  .hero-grid{grid-template-columns:1fr;gap:8px;text-align:center}
+  .hero-copy{padding-bottom:16px}
+  .lead{margin:0 auto}
+  .cta-row,.trust{justify-content:center}
+  .hero-visual{min-height:0}
+  .feature,.feature.flip{grid-template-columns:1fr;gap:40px}
+  .feature.flip .f-visual{order:0}
+  .features{gap:96px}
+  .bangla,.privacy-in{grid-template-columns:1fr;padding:48px 32px}
+  .lang-card{justify-self:start}
+  .steps{grid-template-columns:1fr}
+  .stats ul{grid-template-columns:repeat(2,1fr)}
+  .stats li:nth-child(3){border-left:0}
+  .stats li:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:600px){
+  :root{--gutter:16px}
+  body{font-size:16px}
+  .nav{gap:12px}
+  .nav .btn{width:42px;padding:0}
+  .nav .btn .btn-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .brand{font-size:1.15rem}
+  .brand img{width:34px;height:34px}
+  .section{padding:84px 0}
+  .head{margin-bottom:44px}
+  .stage{width:270px}
+  .deco{width:54px}
+  .deco-target{left:-54px;top:6%}
+  .deco-transfer{display:none}
+  .deco-bell{right:-46px;width:50px}
+  .deco-coins{right:-50px;width:60px;bottom:22%}
+  .mini{padding:10px 12px;font-size:.74rem}
+  .mini-saved{right:-34px;top:25%}
+  .mini-saved .ic{width:32px;height:32px}
+  .mini strong{font-size:1rem}
+  .mini-goal{left:-34px;bottom:15%}
+  .ring{width:44px;height:44px}.ring::before{width:34px;height:34px}
+  .why,.tools{grid-template-columns:1fr}
+  .f-visual{padding-top:40px;border-radius:24px}
+  .bangla,.privacy-in{padding:40px 22px;border-radius:24px}
+  .privacy{border-radius:25px}.privacy-in{border-radius:24px}
+  .final{padding:60px 20px;border-radius:24px}
+  .gallery li{flex-basis:68vw}
+  .swipe-hint{display:block}
+  .faq summary{padding:18px 18px;font-size:1rem}
+  .faq details p{padding:0 18px 20px}
+  .play-badge img{height:52px}
+}
+@media (max-width:480px){
+  .nav .btn{display:none}
+}
+@media (max-width:350px){
+  .brand span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .float{animation:none}
+  .btn,.play-badge,.tools li,.theme-toggle .knob,.theme-toggle .icon{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">মূল অংশে যান</a>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.8 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.7 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10h18M12 3l9 5H3l9-5ZM5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 21h18"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></symbol>
+    <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v11M7.5 9.5 12 14l4.5-4.5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></symbol>
+    <symbol id="i-lang" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c.6 3 2.6 5.6 5 7M11 5c-.8 3.6-3.2 6.4-6.5 8"/><path d="m13 21 4-9 4 9M14.5 18h5"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 14v3c0 1.7 2.7 3 6 3s6-1.3 6-3v-4c0-1.6-2.4-2.9-5.5-3"/></symbol>
+    <symbol id="i-wifioff" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5-2.7M19 12.9a10 10 0 0 0-2.4-1.7"/><path d="M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 10.7 5"/><path d="M12 20h.01"/></symbol>
+    <symbol id="i-useroff" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 11-5.7"/><path d="m16 16 5 5M21 16l-5 5"/></symbol>
+    <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7a12.6 12.6 0 0 1-2.4 3.4M6.6 6.6C4.2 8 2.6 10.2 2 12c1 2.5 5 7 10 7 1.7 0 3.3-.5 4.6-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.4A8.5 8.5 0 1 1 10.6 3.5a6.6 6.6 0 0 0 9.9 9.9Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="প্রধান মেনু">
+    <a class="brand" href="./" aria-label="FinWise হোম">
+      <img src="../assets/icon-96.png" width="38" height="38" alt="">
+      <span>Fin<b>Wise</b></span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">ফিচার</a>
+      <a href="#screenshots">স্ক্রিনশট</a>
+      <a href="#privacy">প্রাইভেসি</a>
+      <a href="#faq">প্রশ্নোত্তর</a>
+    </div>
+    <div class="lang-switch" role="group" aria-label="ভাষা / Language">
+      <a href="../" lang="en" hreflang="en" title="View in English">EN</a>
+      <a href="./" lang="bn" hreflang="bn" aria-current="page">বাংলা</a>
+    </div>
+    <!-- Theme switch: checked = light. Works with CSS alone; the script below
+         only restores the visitor's last choice (or their system setting). -->
+    <input type="checkbox" id="theme-switch" class="theme-input" role="switch" aria-label="লাইট মোড" autocomplete="off">
+    <script>
+    (function () {
+      var box = document.getElementById('theme-switch');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      var key = 'finwise-theme', saved = null;
+      try { saved = localStorage.getItem(key); } catch (e) {}
+      if (saved !== 'light' && saved !== 'dark') {
+        saved = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      function paint() { if (meta) meta.setAttribute('content', box.checked ? '#F2F4F8' : '#0A0E1A'); }
+      box.checked = saved === 'light';
+      paint();
+      box.addEventListener('change', function () {
+        try { localStorage.setItem(key, box.checked ? 'light' : 'dark'); } catch (e) {}
+        paint();
+      });
+    })();
+    </script>
+    <label for="theme-switch" class="theme-toggle" title="লাইট ও ডার্ক মোড বদলান">
+      <span class="knob"></span>
+      <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+    </label>
+    <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.ali.finwise" rel="noopener">
+      <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span class="btn-label">ডাউনলোড</span>
+    </a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ═══ Hero ═══════════════════════════════════════════ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="pill">অ্যান্ড্রয়েডের জন্য হিসাব অ্যাপ</span>
+      <h1 id="hero-title">প্রতিটি টাকার হিসাব,<br><span class="grad">প্রতিটি স্বপ্নের সঞ্চয়।</span></h1>
+      <p class="lead"><strong>FinWise</strong> দিয়ে সহজে ও সুন্দরভাবে টাকা সামলান। মুহূর্তেই খরচ লিখুন, মাসিক বাজেট করুন, লক্ষ্য ধরে সঞ্চয় করুন, আর লোন, ডিপিএস, বিল ও ধার-দেনা রাখুন হাতের মুঠোয়। সবকিছু চলে <strong>১০০% অফলাইনে</strong>, আপনার তথ্য কখনো ফোনের বাইরে যায় না।</p>
+      <div class="cta-row">
+        <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.ali.finwise" rel="noopener">
+          <img src="../assets/google-play-badge-bn.png" width="188" height="56" alt="Google Play থেকে ডাউনলোড করুন">
+        </a>
+        <a class="btn btn-ghost" href="#features">ফিচারগুলো দেখুন <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="trust" aria-label="মূল সুবিধা">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>ফ্রি, বিজ্ঞাপন নেই</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>সাইন-আপ লাগে না</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>অফলাইনে চলে</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>বাংলা ও <span lang="en">English</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-visual">
+      <div class="rings" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="stage">
+        <img class="phone" src="../assets/phone-home.webp" srcset="../assets/phone-home-sm.webp 400w, ../assets/phone-home.webp 801w" sizes="(max-width: 600px) 270px, 360px" width="801" height="1244" alt="FinWise-এর হোম স্ক্রিন: মোট ব্যালেন্স ৳১,৪৫,৪৮০, মাসের আয় ও খরচ, ৭২% বাজেট ব্যবহৃত, আর সিটি ব্যাংক ও বিকাশ ওয়ালেট" fetchpriority="high">
+        <img class="float deco deco-target" src="../assets/deco-target.webp" width="200" height="197" alt="" aria-hidden="true">
+        <img class="float deco deco-transfer d2" src="../assets/deco-transfer.webp" width="196" height="200" alt="" aria-hidden="true">
+        <img class="float deco deco-bell d3" src="../assets/deco-bell.webp" width="200" height="200" alt="" aria-hidden="true">
+        <img class="float deco deco-coins d2" src="../assets/deco-coins.webp" width="197" height="200" alt="" aria-hidden="true">
+        <div class="float mini mini-saved d3" aria-hidden="true">
+          <span class="ic"><svg class="icon"><use href="#i-trend"/></svg></span>
+          <span><small>এ মাসে সঞ্চয়</small><strong>+৳৩৬,৭৫০</strong></span>
+        </div>
+        <div class="float mini mini-goal" aria-hidden="true">
+          <span class="ring" style="--p:72"><span>৭২%</span></span>
+          <span><b>নতুন ল্যাপটপ</b><small>৳১,০০,০০০-এর ৳৭২,০০০</small><em>ঠিক পথে আছেন</em></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Stats ══════════════════════════════════════════ -->
+<div class="stats">
+  <ul class="wrap">
+    <li><b>১০০%</b><span>অফলাইন, তথ্য ফোনেই</span></li>
+    <li><b>০</b><span>বিজ্ঞাপন, ট্র্যাকার বা অ্যাকাউন্ট</span></li>
+    <li><b>৯০+</b><span>মুদ্রা সমর্থিত</span></li>
+    <li><b>২</b><span>ভাষা: বাংলা ও <span lang="en">English</span></span></li>
+  </ul>
+</div>
+
+<!-- ═══ Why ════════════════════════════════════════════ -->
+<section class="section" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">কেন FinWise</span>
+      <h2 id="why-title">এমন একটি হিসাব অ্যাপ, যা <span class="grad">আপনি সত্যিই ব্যবহার করবেন</span></h2>
+      <p>বেশিরভাগ বাজেট অ্যাপ হয় খুব সাধারণ, নয়তো খুব জটিল। FinWise প্রতিদিনের ব্যবহারের জন্য যথেষ্ট দ্রুত, আবার লোন, ডিপিএস আর নিট সম্পদের হিসাবের জন্য যথেষ্ট গভীর।</p>
+    </div>
+    <ul class="why">
+      <li style="--c:#00E5AA">
+        <span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+        <h3>প্রাইভেসিই প্রথম</h3>
+        <p>FinWise কখনো ইন্টারনেটে যুক্ত হয় না। কোনো অ্যাকাউন্ট, ক্লাউড বা বিজ্ঞাপন নেই, তাই আপনার আর্থিক তথ্য থাকে শুধু আপনার ফোনেই।</p>
+      </li>
+      <li style="--c:#FFC043">
+        <span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+        <h3>প্রতিদিন, নিমেষেই</h3>
+        <p>ক্যালকুলেটর কিপ্যাড, এক ট্যাপে দ্রুত যোগ আর স্মার্ট ডিফল্টের কারণে খরচ লিখতে লাগে মাত্র কয়েক সেকেন্ড, তাই অভ্যাসটা টিকে থাকে।</p>
+      </li>
+      <li style="--c:#F472B6">
+        <span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>
+        <h3>আপনার লেনদেনের মতো করে</h3>
+        <p>ব্যাংক অ্যাকাউন্ট, ক্যাশ, কার্ড আর বিকাশ-নগদের মতো মোবাইল ওয়ালেট, সঙ্গে ডিপিএস ও লোন। টাকায় অথবা ৯০টির বেশি মুদ্রার যেকোনোটিতে।</p>
+      </li>
+      <li style="--c:#8B5CF6">
+        <span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+        <h3>পুরো চিত্র এক জায়গায়</h3>
+        <p>খরচ, বাজেট, লক্ষ্য, ধার-দেনা, বিল, লোন আর নিট সম্পদ সব এক অ্যাপে, তাই সবসময় জানবেন আপনার অবস্থান ঠিক কোথায়।</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ Features ═══════════════════════════════════════ -->
+<section class="section" id="features" aria-labelledby="features-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">ফিচার</span>
+      <h2 id="features-title">টাকা সামলাতে যা যা দরকার, <span class="grad">সব এক অ্যাপে</span></h2>
+      <p>প্রথম খরচ লেখা থেকে শুরু করে স্বপ্নের লক্ষ্য পূরণ পর্যন্ত, FinWise দেয় পরিষ্কার আর ব্যবহারে আনন্দদায়ক সব টুল।</p>
+    </div>
+
+    <div class="features">
+
+      <article class="feature" id="quick-entry" style="--a1:#34D399;--a2:#A3E635">
+        <div class="f-copy">
+          <span class="pill">দ্রুত এন্ট্রি</span>
+          <h3>কয়েক সেকেন্ডেই <span class="grad">খরচ লিখুন</span></h3>
+          <p>লেনদেন যোগ করা কখনো ঝামেলার মনে হওয়া উচিত নয়। খরচ বা আয় বেছে নিন, অঙ্ক লিখুন, ক্যাটাগরি বাছুন, ব্যস হয়ে গেল। আপনার ডিফল্ট ওয়ালেট আগে থেকেই বাছাই করা থাকে।</p>
+          <ul class="checks">
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>বিল্ট-ইন ক্যালকুলেটর কিপ্যাড:</b> অঙ্কের ঘরেই রসিদের যোগফল করুন (১,২৫০ + ৩৮০)।</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>দ্রুত যোগ:</b> পছন্দের ক্যাটাগরিগুলো হোম স্ক্রিনেই থাকে, তাই চা বা রিকশা ভাড়া লিখতে লাগে এক ট্যাপ।</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>নিজের মতো ক্যাটাগরি,</b> পছন্দের ইমোজি আর রং দিয়ে।</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>খুঁজুন ও ফিল্টার করুন</b> মাস বা যেকোনো তারিখের সীমা ধরে।</span></li>
+          </ul>
+        </div>
+        <div class="f-visual">
+          <img src="../assets/phone-add.webp" srcset="../assets/phone-add-sm.webp 400w, ../assets/phone-add.webp 801w" sizes="(max-width: 600px) 78vw, 310px" width="801" height="1244" loading="lazy" decoding="async" alt="FinWise-এর লেনদেন যোগ করার স্ক্রিন: ক্যালকুলেটর কিপ্যাডে ৳৩৮০ খরচ লেখা, মোট ৳১,৬৩০, খাবার ক্যাটাগরি বাছাই করা">
+        </div>
+      </article>
+
+      <article class="feature flip" id="wallets" style="--a1:#F472B6;--a2:#FB923C">
+        <div class="f-copy">
+          <span class="pill">ওয়ালেট</span>
+          <h3>সব ওয়ালেট, <span class="grad">এক জায়গায়</span></h3>
+          <p>প্রতিটি অ্যাকাউন্ট চোখের সামনে রাখুন: ব্যাংক, ক্যাশ, ক্রেডিট কার্ড, সঞ্চয়, বিকাশ-নগদের মতো মোবাইল ওয়ালেট, বিনিয়োগ ও ডিজিটাল ওয়ালেট। লেনদেনের সাথে সাথে মোট ব্যালেন্স আপডেট হয়।</p>
+          <ul class="checks">
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>ওয়ালেটের মধ্যে টাকা ট্রান্সফার,</b> খরচ হিসেবে গণ্য না করেই।</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>ব্যালেন্স সমন্বয়</b> এক ধাপে, যখন হিসাব বাস্তবের সাথে মেলে না।</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>ডিফল্ট ওয়ালেট,</b> প্রতিটি নতুন লেনদেনে আগে থেকেই বাছাই করা।</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>টাকা এসেছে ও গেছে,</b> প্রতিটি ওয়ালেটের এক নজরে।</span></li>
+          </ul>
+        </div>
+        <div class="f-visual">
+          <img src="../assets/phone-wallets.webp" srcset="../assets/phone-wallets-sm.webp 400w, ../assets/phone-wallets.webp 801w" sizes="(max-width: 600px) 78vw, 310px" width="801" height="1244" loading="lazy" decoding="async" alt="FinWise-এর ওয়ালেট স্ক্রিন: ৫টি ওয়ালেটে মোট ব্যালেন্স ৳১,৪৫,৪৮০, সিটি ব্যাংক কার্ড ও বিকাশ ওয়ালেটসহ">
+        </div>
+      </article>
+
+      <article class="feature" id="budgets" style="--a1:#FFC043;--a2:#FF8E53">
+        <div class="f-copy">
+          <span class="pill">বাজেট</span>
+          <h3>যে বাজেট আপনাকে <span class="grad">নিয়মে রাখে</span></h3>
+          <p>প্রতিটি ক্যাটাগরির জন্য মাসিক সীমা ঠিক করুন। FinWise দেখায় কত খরচ হলো, কত বাকি আছে, আর দিনে গড়ে কত খরচ করা যায়।</p>
+          <ul class="checks">
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>পরিষ্কার প্রগ্রেস বার,</b> প্রতিটি ক্যাটাগরি ও মোট বাজেটের জন্য।</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>প্রতি মাসে নিজে থেকেই পুনরাবৃত্তি,</b> বারবার লিখতে হয় না।</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>৯০%-এ সতর্কতা,</b> আর বাজেট ছাড়ালেই সাথে সাথে জানিয়ে দেয়।</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>আগের মাসগুলো দেখুন,</b> কেমন চলেছিল এক নজরে।</span></li>
+          </ul>
+        </div>
+        <div class="f-visual">
+          <img src="../assets/phone-budget.webp" srcset="../assets/phone-budget-sm.webp 400w, ../assets/phone-budget.webp 801w" sizes="(max-width: 600px) 78vw, 310px" width="801" height="1244" loading="lazy" decoding="async" alt="FinWise-এর বাজেট স্ক্রিন: অক্টোবরের মোট বাজেট ৳৩৩,০০০, ৭২% ব্যবহৃত, শপিং ও খাবারের ক্যাটাগরি বাজেটসহ">
+        </div>
+      </article>
+
+      <article class="feature flip" id="goals" style="--a1:#A78BFA;--a2:#8B5CF6">
+        <div class="f-copy">
+          <span class="pill">সঞ্চয়ের লক্ষ্য</span>
+          <h3>যা জরুরি, <span class="grad">তার জন্য জমান</span></h3>
+          <p>নতুন ল্যাপটপ, কক্সবাজার ভ্রমণ, জরুরি তহবিল। প্রতিটি লক্ষ্যের জন্য অঙ্ক আর তারিখ ঠিক করুন, যখন পারেন টাকা জমা দিন, আর অগ্রগতি বাড়তে দেখুন।</p>
+          <ul class="checks">
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>প্রতিটি জমা</b> নিজ নিজ লক্ষ্যের হিসাবে লেখা থাকে।</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>মাইলফলকে শুভেচ্ছা,</b> ৫০%, ৭০%, ৮০% ও ৯০%-এ।</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>কনফেটি উদযাপন,</b> যেদিন লক্ষ্য পূরণ হবে।</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>মোট সঞ্চয় বনাম মোট লক্ষ্য,</b> সব লক্ষ্য মিলিয়ে।</span></li>
+          </ul>
+        </div>
+        <div class="f-visual">
+          <img src="../assets/phone-goals.webp" srcset="../assets/phone-goals-sm.webp 400w, ../assets/phone-goals.webp 801w" sizes="(max-width: 600px) 78vw, 310px" width="801" height="1244" loading="lazy" decoding="async" alt="FinWise-এর সঞ্চয়ের লক্ষ্য স্ক্রিন: ৳৯,১০,০০০-এর মধ্যে ৳৩,৭৯,৫০০ জমা, নতুন ল্যাপটপ ৭২%, কক্সবাজার ভ্রমণ ৬৫% ও জরুরি তহবিল ৪৫%">
+        </div>
+      </article>
+
+      <article class="feature" id="analytics" style="--a1:#60A5FA;--a2:#22D3EE">
+        <div class="f-copy">
+          <span class="pill">বিশ্লেষণ</span>
+          <h3>প্রতিটি টাকা কোথায় যায়, <span class="grad">দেখুন</span></h3>
+          <p>পরিষ্কার চার্ট আপনার লেনদেনকে উত্তরে বদলে দেয়: আয়ের তুলনায় খরচ কেমন, কোন ক্যাটাগরিতে সবচেয়ে বেশি যায়, আর এ মাস গত মাসের তুলনায় কেমন।</p>
+          <ul class="checks">
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>আয় বনাম খরচ,</b> গত কয়েক মাসের চার্টে।</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>ক্যাটাগরি অনুযায়ী খরচ,</b> কোনটির ভাগ কত।</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>স্মার্ট ইনসাইট,</b> যেমন “গত মাসের চেয়ে খরচ ১২% কমেছে।”</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>অ্যাডভান্সড অ্যানালিটিক্স:</b> বছরের তুলনা, নিট সম্পদ, ক্যাশ ফ্লো পূর্বাভাস, খরচের হিটম্যাপ ও ক্যাটাগরির প্রবণতা।</span></li>
+          </ul>
+        </div>
+        <div class="f-visual">
+          <img src="../assets/phone-analytics.webp" srcset="../assets/phone-analytics-sm.webp 400w, ../assets/phone-analytics.webp 801w" sizes="(max-width: 600px) 78vw, 310px" width="801" height="1244" loading="lazy" decoding="async" alt="FinWise-এর বিশ্লেষণ স্ক্রিন: মে থেকে অক্টোবর পর্যন্ত আয় বনাম খরচের বার চার্ট আর মোট ৳৪১.৮ হাজার খরচের ক্যাটাগরি ডোনাট চার্ট">
+        </div>
+      </article>
+
+      <article class="feature flip" id="lent-borrowed" style="--a1:#00E5AA;--a2:#2DD4BF">
+        <div class="f-copy">
+          <span class="pill">ধার দেওয়া-নেওয়া</span>
+          <h3>কে কত পাবে, <span class="grad">আর ভুলবেন না</span></h3>
+          <p>বন্ধুকে টাকা ধার দিয়েছেন? পরিবারের কারও কাছ থেকে নিয়েছেন? কয়েক সেকেন্ডে লিখে রাখুন। কত বাকি আছে তার হিসাব রাখবে FinWise, পরে আর আন্দাজ করতে হবে না।</p>
+          <ul class="checks">
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>ফোনের কন্টাক্ট থেকে</b> সরাসরি মানুষ বেছে নিন।</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>আংশিক পরিশোধ,</b> প্রত্যেকের জন্য আলাদা প্রগ্রেস বার।</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>ফেরতের তারিখের রিমাইন্ডার</b> আর দেরি হলে সতর্কতা।</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>শুধু রেকর্ড মোড,</b> পুরোনো ধার-দেনার জন্য, যা ওয়ালেটে প্রভাব ফেলেনি।</span></li>
+          </ul>
+        </div>
+        <div class="f-visual">
+          <img src="../assets/phone-lent.webp" srcset="../assets/phone-lent-sm.webp 400w, ../assets/phone-lent.webp 801w" sizes="(max-width: 600px) 78vw, 310px" width="801" height="1244" loading="lazy" decoding="async" alt="FinWise-এর ধার দেওয়া-নেওয়া স্ক্রিন: মোট ধার দেওয়া ৳১৩,৫০০ ও মোট ধার নেওয়া ৳১১,৫০০, মানুষ, ফেরতের তারিখ ও পেমেন্ট যোগের বাটনসহ">
+        </div>
+      </article>
+
+      <article class="feature" id="bills" style="--a1:#FB923C;--a2:#FFC043">
+        <div class="f-copy">
+          <span class="pill">বিল ও রিমাইন্ডার</span>
+          <h3>আর কখনো <span class="grad">বিল দিতে ভুলবেন না</span></h3>
+          <p>বাসাভাড়া, বিদ্যুৎ, ইন্টারনেট, গ্যাস, এমনকি বেতনের দিনও একবার যোগ করে রাখুন। প্রতি মাসের ১ থেকে ১০ তারিখ পর্যন্ত FinWise প্রতিদিন রিমাইন্ডার পাঠায়, কোন কোন বিল এখনো বাকি তার তালিকাসহ।</p>
+          <ul class="checks">
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>পরিশোধের বিল</b> ও <b>প্রাপ্য আয়,</b> পাশাপাশি।</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>প্রতিটি বিলের রিমাইন্ডার</b> আলাদাভাবে চালু বা বন্ধ করুন।</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>সকালের সারসংক্ষেপ:</b> গতকাল কোন ক্যাটাগরিতে কত খরচ হলো।</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>ফোনেই শিডিউল করা,</b> তাই নেটওয়ার্ক না থাকলেও রিমাইন্ডার আসে।</span></li>
+          </ul>
+        </div>
+        <div class="f-visual">
+          <img src="../assets/phone-bills.webp" srcset="../assets/phone-bills-sm.webp 400w, ../assets/phone-bills.webp 801w" sizes="(max-width: 600px) 78vw, 310px" width="801" height="1244" loading="lazy" decoding="async" alt="FinWise-এর বিল ও রিমাইন্ডার স্ক্রিন: বেতন, বাসাভাড়া, ইন্টারনেট, বিদ্যুৎ ও গ্যাস বিল, পরিশোধের তারিখ ও রিমাইন্ডার সুইচসহ">
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ More tools ═════════════════════════════════════ -->
+<section class="section" id="more" aria-labelledby="more-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill" style="--a1:#A78BFA">আরও আছে</span>
+      <h2 id="more-title">জটিল হিসাব, <span class="grad" style="--a1:#A78BFA;--a2:#22D3EE">সহজ সমাধান</span></h2>
+      <p>লোন, ডিপিএস, রিপোর্ট আর ব্যাকআপের জন্য সাধারণত স্প্রেডশিট লাগে। FinWise-এ এগুলো মাত্র কয়েক ট্যাপ দূরে।</p>
+    </div>
+    <ul class="tools">
+      <li style="--c:#3B82F6"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-bank"/></svg></span><h3>লোন ও ইএমআই ট্র্যাকার</h3><p>পার্সোনাল, হোম, গাড়ি, শিক্ষা বা ব্যবসার লোন। পূর্ণ কিস্তির তালিকা (ক্রমহ্রাসমান বা ফ্ল্যাট রেট), বাড়তি পরিশোধ ও আগাম নিষ্পত্তিসহ।</p></li>
+      <li style="--c:#00E5AA"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><h3>ডিপিএস ট্র্যাকার</h3><p>ব্যাংকের ডিপিএসের প্রতিটি কিস্তির হিসাব রাখুন, কিস্তির আগের দিন রিমাইন্ডার পান, আর দেখুন মেয়াদপূর্তিতে কত পাবেন।</p></li>
+      <li style="--c:#A78BFA"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span><h3>নিট সম্পদ ও পূর্বাভাস</h3><p>সময়ের সাথে সম্পদ বনাম দায়ের হিসাব রাখুন, আর পান পরের মাসের ক্যাশ ফ্লো পূর্বাভাস।</p></li>
+      <li style="--c:#FF4D6A"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><h3>খরচের হিটম্যাপ</h3><p>সপ্তাহের কোন দিনে আর দিনের কোন সময়ে সবচেয়ে বেশি খরচ করেন দেখুন, আর বছরের সাথে বছর তুলনা করুন।</p></li>
+      <li style="--c:#FFC043"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><h3>পিডিএফ রিপোর্ট</h3><p>সংরক্ষণ, প্রিন্ট বা শেয়ার করার মতো পেশাদার আর্থিক রিপোর্ট তৈরি করুন।</p></li>
+      <li style="--c:#34D399"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg></span><h3>সিএসভি এক্সপোর্ট</h3><p>Excel, Google Sheets বা নিজের বিশ্লেষণের জন্য লেনদেনের কাঁচা ডেটা।</p></li>
+      <li style="--c:#22D3EE"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg></span><h3>ব্যাকআপ ও রিস্টোর</h3><p>লেনদেন, ওয়ালেট, বাজেট, লক্ষ্য, ধার-দেনা, বিল ও সেটিংস সব একটি ফাইলে, যা নতুন ফোনে রিস্টোর করা যায়।</p></li>
+      <li style="--c:#FB923C"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-import"/></svg></span><h3>Monefy থেকে ইমপোর্ট</h3><p>অ্যাপ বদলাচ্ছেন? আপনার অ্যাকাউন্ট, ক্যাটাগরি, লেনদেন ও ট্রান্সফার সঙ্গে নিয়ে আসুন।</p></li>
+      <li style="--c:#F472B6"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span><h3>স্মার্ট নোটিফিকেশন</h3><p>বাজেট সতর্কতা, লক্ষ্যের মাইলফলক, লোন ও ডিপিএসের কিস্তির রিমাইন্ডার, সাপ্তাহিক রিপোর্ট আর মাস শেষের সারসংক্ষেপ। প্রতিটিই আলাদাভাবে বন্ধ করা যায়।</p></li>
+      <li style="--c:#8A94A6"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-theme"/></svg></span><h3>লাইট ও ডার্ক থিম</h3><p>চোখের জন্য আরামদায়ক গাঢ় নেভি ডার্ক মোড, উজ্জ্বল লাইট থিম, অথবা ফোনের সেটিং অনুযায়ী।</p></li>
+      <li style="--c:#00E5AA"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-lang"/></svg></span><h3>বাংলা ও <span lang="en">English</span></h3><p>এক ট্যাপেই প্রতিটি স্ক্রিন, মেনু ও রিমাইন্ডার বাংলায়, আবার যখন খুশি ইংরেজিতে।</p></li>
+      <li style="--c:#FFC043"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-coins"/></svg></span><h3>৯০টির বেশি মুদ্রা</h3><p>টাকা, ডলার, ইউরো, পাউন্ড, রুপি, রিয়াল, দিরহাম, রিংগিত আর আরও অনেক। আপনার দেশ অনুযায়ী নিজে থেকেই বাছাই হয়।</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ Bangla ═════════════════════════════════════════ -->
+<section class="wrap" aria-labelledby="bn-title">
+  <div class="bangla">
+    <div>
+      <span class="pill">সম্পূর্ণ বাংলায়</span>
+      <h2 id="bn-title">প্রতিটি টাকার হিসাব রাখুন, এখন বাংলায়</h2>
+      <p lang="bn">আয়-খরচের হিসাব, বাজেট, সঞ্চয়ের লক্ষ্য, ধার দেওয়া-নেওয়া, লোন ও ডিপিএস: সব এক অ্যাপে। এক ট্যাপেই পুরো অ্যাপ বাংলায়।</p>
+      <p>প্রতিটি স্ক্রিন, মেনু আর রিমাইন্ডার বাংলায় দেখুন। চাইলে যেকোনো সময় সেটিংস থেকে আবার ইংরেজিতে ফিরে যান।</p>
+      <a class="more" href="../" hreflang="en" lang="en">Read this page in English <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="lang-card" aria-hidden="true">
+      <small>ভাষা</small>
+      <div class="lang-opt"><span lang="en">English <small>(United States)</small></span><i></i></div>
+      <div class="lang-opt on"><span>বাংলা <small>(বাংলাদেশ)</small></span><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Screenshots ════════════════════════════════════ -->
+<section class="section" id="screenshots" aria-labelledby="shots-title">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill" style="--a1:#22D3EE">স্ক্রিনশট</span>
+      <h2 id="shots-title">ব্যবহারে <span class="grad">আনন্দদায়ক</span> ডিজাইন</h2>
+      <p>শান্ত, গাঢ় নেভি ইন্টারফেস: পরিষ্কার সংখ্যা, বন্ধুসুলভ রং আর এক নজরে বোঝা যায় এমন চার্ট।</p>
+    </div>
+    <ul class="gallery" aria-label="FinWise অ্যাপের স্ক্রিনশট">
+      <li><figure><img src="../assets/shot-home.webp" width="540" height="960" loading="lazy" decoding="async" alt="ড্যাশবোর্ড: এক হোম স্ক্রিনে ব্যালেন্স, আয়, খরচ ও বাজেট"><figcaption>ড্যাশবোর্ড</figcaption></figure></li>
+      <li><figure><img src="../assets/shot-add.webp" width="540" height="960" loading="lazy" decoding="async" alt="দ্রুত এন্ট্রি: ক্যালকুলেটর কিপ্যাড দিয়ে কয়েক সেকেন্ডে খরচ লেখা"><figcaption>দ্রুত এন্ট্রি</figcaption></figure></li>
+      <li><figure><img src="../assets/shot-budget.webp" width="540" height="960" loading="lazy" decoding="async" alt="বাজেট: ক্যাটাগরি অনুযায়ী মাসিক সীমা"><figcaption>বাজেট</figcaption></figure></li>
+      <li><figure><img src="../assets/shot-goals.webp" width="540" height="960" loading="lazy" decoding="async" alt="সঞ্চয়ের লক্ষ্য: জরুরি জিনিসের জন্য জমান আর অগ্রগতি দেখুন"><figcaption>সঞ্চয়ের লক্ষ্য</figcaption></figure></li>
+      <li><figure><img src="../assets/shot-analytics.webp" width="540" height="960" loading="lazy" decoding="async" alt="বিশ্লেষণ: পরিষ্কার চার্টে দেখুন প্রতিটি টাকা কোথায় যায়"><figcaption>বিশ্লেষণ</figcaption></figure></li>
+      <li><figure><img src="../assets/shot-wallets.webp" width="540" height="960" loading="lazy" decoding="async" alt="ওয়ালেট: ব্যাংক, বিকাশ, ক্যাশ ও কার্ড এক জায়গায়, পরস্পরের মধ্যে ট্রান্সফারসহ"><figcaption>ওয়ালেট</figcaption></figure></li>
+      <li><figure><img src="../assets/shot-lent.webp" width="540" height="960" loading="lazy" decoding="async" alt="ধার দেওয়া-নেওয়া: আংশিক পরিশোধ ও ফেরতের তারিখসহ হিসাব"><figcaption>ধার দেওয়া-নেওয়া</figcaption></figure></li>
+      <li><figure><img src="../assets/shot-bills.webp" width="540" height="960" loading="lazy" decoding="async" alt="বিল ও রিমাইন্ডার: বাসাভাড়া, ইউটিলিটি ও বেতনের মাসিক রিমাইন্ডার"><figcaption>বিল ও রিমাইন্ডার</figcaption></figure></li>
+    </ul>
+    <p class="swipe-hint" aria-hidden="true">আরও দেখতে সোয়াইপ করুন →</p>
+  </div>
+</section>
+
+<!-- ═══ Privacy ════════════════════════════════════════ -->
+<section class="wrap" id="privacy" aria-labelledby="privacy-title">
+  <div class="privacy">
+    <div class="privacy-in">
+      <div>
+        <span class="pill">প্রাইভেসি আগে</span>
+        <h2 id="privacy-title">আপনার টাকার তথ্য থাকে <span class="grad">আপনার ফোনেই</span></h2>
+        <p>বেশিরভাগ ফাইন্যান্স অ্যাপ চায় অ্যাকাউন্ট, ক্লাউড সিঙ্ক আর আপনার তথ্য। FinWise-এর এসবের কোনোটিই লাগে না। অ্যাপটি ইন্টারনেট ব্যবহারের অনুমতিই চায় না, তাই আপনার ব্যালেন্স, লেনদেন আর নোট ফোনের বাইরে যাওয়ার কোনো উপায় নেই।</p>
+        <a class="more" href="../privacy-policy/">প্রাইভেসি পলিসি পড়ুন (ইংরেজিতে) <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="promises">
+        <li><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-wifioff"/></svg></span><span><b>ইন্টারনেট অ্যাক্সেস নেই</b>অ্যাপটির কোনো ইন্টারনেট পারমিশনই নেই।</span></li>
+        <li><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-useroff"/></svg></span><span><b>অ্যাকাউন্ট বা সাইন-আপ নেই</b>অ্যাপ খুলুন আর শুরু করুন। ইমেইল নেই, পাসওয়ার্ড নেই।</span></li>
+        <li><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-eyeoff"/></svg></span><span><b>বিজ্ঞাপন, অ্যানালিটিক্স বা ট্র্যাকিং নেই</b>কিছুই সংগ্রহ, বিক্রি বা শেয়ার করা হয় না।</span></li>
+        <li><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg></span><span><b>ব্যাকআপ আপনার নিয়ন্ত্রণে</b>যখন খুশি সবকিছু একটি ফাইলে এক্সপোর্ট করুন।</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ How it works ═══════════════════════════════════ -->
+<section class="section" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">যেভাবে শুরু করবেন</span>
+      <h2 id="how-title">এক মিনিটেরও কম সময়ে <span class="grad">প্রস্তুত</span></h2>
+      <p>কোনো ফর্ম নেই, ব্যাংক লগইন নেই, শেখার ঝামেলা নেই।</p>
+    </div>
+    <ol class="steps">
+      <li><h3>ইনস্টল করে নিজের মতো সাজান</h3><p>Google Play থেকে বিনামূল্যে FinWise ডাউনলোড করুন, বাংলা বা ইংরেজি বেছে নিন আর মুদ্রা নিশ্চিত করুন। আপনার দেশ অনুযায়ী মুদ্রা আগে থেকেই বাছাই করা থাকে।</p></li>
+      <li><h3>ওয়ালেট যোগ করুন</h3><p>ব্যাংক অ্যাকাউন্ট, ক্যাশ, বিকাশ বা কার্ড বর্তমান ব্যালেন্সসহ যোগ করুন। যত খুশি।</p></li>
+      <li><h3>লিখুন, পরিকল্পনা করুন, এগিয়ে যান</h3><p>খরচ হওয়ার সাথে সাথে লিখে ফেলুন। বাজেট, লক্ষ্য, চার্ট আর ইনসাইট নিজে থেকেই তৈরি হতে থাকবে।</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══ FAQ ════════════════════════════════════════════ -->
+<section class="section" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">প্রশ্নোত্তর</span>
+      <h2 id="faq-title">প্রশ্ন আছে? <span class="grad">উত্তর এখানে</span></h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>FinWise কি ফ্রি?</summary>
+        <p>হ্যাঁ। Google Play থেকে FinWise বিনামূল্যে ডাউনলোড করা যায়, আর সব ফিচারই অন্তর্ভুক্ত: বাজেট, লক্ষ্য, বিশ্লেষণ, লোন, ডিপিএস, রিপোর্ট ও ব্যাকআপ। কোনো বিজ্ঞাপন নেই।</p>
+      </details>
+      <details>
+        <summary>FinWise চালাতে কি ইন্টারনেট লাগে?</summary>
+        <p>না। FinWise সম্পূর্ণ অফলাইনে চলে। অ্যাপটি ইন্টারনেট পারমিশনই চায় না, তাই নেটওয়ার্ক থাকুক বা না থাকুক, সবখানে একইভাবে কাজ করে।</p>
+      </details>
+      <details>
+        <summary>আমার আর্থিক তথ্য কোথায় থাকে? এটা কি নিরাপদ?</summary>
+        <p>আপনি যা লেখেন, সবই থাকে শুধু আপনার ফোনে। কোনো অ্যাকাউন্ট, ক্লাউড সার্ভার বা ট্র্যাকিং নেই, তাই অন্য কেউ আপনার তথ্য দেখতে পারে না। যখন খুশি ব্যাকআপ ফাইল এক্সপোর্ট করে রাখতে পারেন।</p>
+      </details>
+      <details>
+        <summary>FinWise কি বাংলায় ব্যবহার করা যায়?</summary>
+        <p>হ্যাঁ। FinWise পুরোপুরি বাংলা ও ইংরেজিতে পাওয়া যায়। সেটিংস থেকে যেকোনো সময় ভাষা বদলাতে পারেন, আর সাথে সাথে প্রতিটি স্ক্রিন, মেনু ও নোটিফিকেশন বদলে যায়।</p>
+      </details>
+      <details>
+        <summary>FinWise কোন কোন মুদ্রা সমর্থন করে?</summary>
+        <p>৯০টির বেশি মুদ্রা, যার মধ্যে আছে বাংলাদেশি টাকা (৳), মার্কিন ডলার, ইউরো, ব্রিটিশ পাউন্ড, ভারতীয় রুপি, সৌদি রিয়াল, আমিরাতি দিরহাম ও মালয়েশিয়ান রিংগিত। প্রথমবার খুললে FinWise আপনার দেশের মুদ্রা বেছে নেয়, পরে যেকোনো সময় বদলানো যায়।</p>
+      </details>
+      <details>
+        <summary>বিকাশ, নগদ বা অন্য মোবাইল ওয়ালেটের হিসাব রাখা যায়?</summary>
+        <p>হ্যাঁ। ব্যাংক অ্যাকাউন্ট, ক্যাশ, ক্রেডিট কার্ড, সঞ্চয়, বিনিয়োগ ও ডিজিটাল ওয়ালেটের পাশাপাশি এগুলো মোবাইল ওয়ালেট হিসেবে যোগ করুন, আর এক ওয়ালেট থেকে আরেকটিতে টাকা ট্রান্সফার করুন।</p>
+      </details>
+      <details>
+        <summary>নতুন ফোনে FinWise-এর তথ্য কীভাবে নেব?</summary>
+        <p><b>এক্সপোর্ট ও ইমপোর্ট</b> খুলে <b>সব ডেটা এক্সপোর্ট</b>-এ চাপ দিন, তারপর ব্যাকআপ ফাইলটি Google Drive বা ইমেইলের মতো নিরাপদ কোথাও রাখুন। নতুন ফোনে FinWise ইনস্টল করে ইমপোর্ট ট্যাবে গিয়ে সেই ফাইলটি বেছে নিন।</p>
+      </details>
+      <details>
+        <summary>Monefy থেকে কি FinWise-এ আসা যায়?</summary>
+        <p>হ্যাঁ। Monefy-এর সেটিংস থেকে ডেটা ব্যাকআপ তৈরি করুন, তারপর FinWise-এর এক্সপোর্ট ও ইমপোর্ট স্ক্রিনে সেই ফাইলটি বেছে নিন। FinWise আপনার অ্যাকাউন্ট, ক্যাটাগরি, লেনদেন ও ট্রান্সফার নিয়ে আসবে। Monefy তার ব্যাকআপে বাজেট রাখে না, তাই বাজেটগুলো FinWise-এ আবার সেট করে নিন।</p>
+      </details>
+      <details>
+        <summary>FinWise-এ ডিপিএসের হিসাব কীভাবে রাখা হয়?</summary>
+        <p>ডিপিএস (ডিপোজিট পেনশন স্কিম) হলো ব্যাংকের একটি সঞ্চয় স্কিম, যেখানে প্রতি মাসে নির্দিষ্ট কিস্তি জমা দিয়ে মেয়াদ শেষে মুনাফাসহ টাকা ফেরত পাওয়া যায়। FinWise প্রতিটি কিস্তির হিসাব রাখে, কিস্তির আগের দিন মনে করিয়ে দেয়, কোনো কিস্তি বাদ পড়লে সতর্ক করে, আর দেখায় মেয়াদপূর্তিতে কত পাবেন।</p>
+      </details>
+      <details>
+        <summary>FinWise কি আইফোনে পাওয়া যায়?</summary>
+        <p>FinWise বর্তমানে Google Play-তে অ্যান্ড্রয়েড ফোনের জন্য পাওয়া যায়।</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Final CTA ══════════════════════════════════════ -->
+<section class="wrap" aria-labelledby="cta-title">
+  <div class="final">
+    <img class="app-icon" src="../assets/icon-192.png" width="96" height="96" loading="lazy" alt="FinWise অ্যাপের আইকন">
+    <h2 id="cta-title">আজই নিন <span class="grad">টাকার নিয়ন্ত্রণ</span></h2>
+    <p>FinWise বিনামূল্যে ডাউনলোড করুন আর সবসময় জানুন প্রতিটি টাকা কোথায় যাচ্ছে। প্রাইভেট, অফলাইন, আর এক মিনিটেই প্রস্তুত।</p>
+    <div class="cta-row">
+      <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.ali.finwise" rel="noopener">
+        <img src="../assets/google-play-badge-bn.png" width="188" height="56" loading="lazy" alt="Google Play থেকে ডাউনলোড করুন">
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="./" aria-label="FinWise হোম">
+          <img src="../assets/icon-96.png" width="38" height="38" loading="lazy" alt="">
+          <span>Fin<b>Wise</b></span>
+        </a>
+        <p>হিসাব · সঞ্চয় · প্রবৃদ্ধি</p>
+      </div>
+      <nav class="foot-links" aria-label="ফুটার">
+        <a href="#features">ফিচার</a>
+        <a href="#screenshots">স্ক্রিনশট</a>
+        <a href="#faq">প্রশ্নোত্তর</a>
+        <a href="../privacy-policy/">প্রাইভেসি পলিসি</a>
+        <a href="https://play.google.com/store/apps/details?id=com.ali.finwise" rel="noopener">Google Play</a>
+        <a href="mailto:finwise20@gmail.com">যোগাযোগ</a>
+        <a href="../" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+    <p class="copy">© ২০২৬ FinWise, নির্মাতা <span lang="en">Mohammad Ali</span>। Google Play ও Google Play লোগো Google LLC-এর ট্রেডমার্ক।</p>
+  </div>
+</footer>
+</body>
+</html>
