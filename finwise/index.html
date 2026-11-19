@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinWise – Expense Tracker &amp; Money Manager App for Android</title>
+<meta name="description" content="Free, private expense tracker and budget app for Android. Track spending, budgets, savings goals, loans, DPS and bills — 100% offline, in English or Bangla.">
+<meta name="keywords" content="FinWise, expense tracker, budget app, money manager, personal finance app, spending tracker, budget planner, savings goals, offline expense tracker, bKash expense tracker, taka expense tracker, DPS tracker, loan EMI tracker, bill reminder app, Bangla finance app, হিসাব অ্যাপ, খরচের হিসাব">
+<meta name="author" content="Mohammad Ali">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0A0E1A">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://mohammadalihera.github.io/finwise/">
+
+<!-- Social previews -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FinWise">
+<meta property="og:title" content="FinWise – Track every taka. Grow every goal.">
+<meta property="og:description" content="A free, private money manager for Android: expenses, budgets, savings goals, loans, DPS, bills and debts — fully offline, in English or Bangla.">
+<meta property="og:url" content="https://mohammadalihera.github.io/finwise/">
+<meta property="og:image" content="https://mohammadalihera.github.io/finwise/assets/og-image.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="FinWise app: track every taka, grow every goal. Wallets, budgets, goals and analytics.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="bn_BD">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FinWise – Track every taka. Grow every goal.">
+<meta name="twitter:description" content="A free, private money manager for Android: expenses, budgets, goals, loans, DPS and bills — fully offline.">
+<meta name="twitter:image" content="https://mohammadalihera.github.io/finwise/assets/og-image.jpg">
+
+<!-- Icons -->
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<!-- Fonts: Plus Jakarta Sans (the app's typeface) + Hind Siliguri for Bangla and the ৳ sign -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="preload" as="image" href="assets/phone-home.webp" imagesrcset="assets/phone-home-sm.webp 400w, assets/phone-home.webp 801w" imagesizes="(max-width: 600px) 270px, 360px">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "@id": "https://mohammadalihera.github.io/finwise/#app",
+      "name": "FinWise",
+      "alternateName": "FinWise: Expense Tracker & Money Manager",
+      "description": "FinWise is a free, private personal finance app for Android. Track income and expenses, manage multiple wallets including bank, cash and mobile wallets, set monthly budgets, save toward goals, track money lent and borrowed, loans with EMI schedules, DPS savings schemes and monthly bills, with charts, reports and backups. Works fully offline in English and Bangla.",
+      "url": "https://mohammadalihera.github.io/finwise/",
+      "image": "https://mohammadalihera.github.io/finwise/assets/icon-512.png",
+      "screenshot": [
+        "https://mohammadalihera.github.io/finwise/assets/shot-home.webp",
+        "https://mohammadalihera.github.io/finwise/assets/shot-add.webp",
+        "https://mohammadalihera.github.io/finwise/assets/shot-budget.webp",
+        "https://mohammadalihera.github.io/finwise/assets/shot-goals.webp",
+        "https://mohammadalihera.github.io/finwise/assets/shot-analytics.webp",
+        "https://mohammadalihera.github.io/finwise/assets/shot-wallets.webp",
+        "https://mohammadalihera.github.io/finwise/assets/shot-lent.webp",
+        "https://mohammadalihera.github.io/finwise/assets/shot-bills.webp"
+      ],
+      "operatingSystem": "Android",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "Personal finance, budgeting and expense tracking",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.ali.finwise",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.ali.finwise",
+      "inLanguage": ["en", "bn"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@type": "Person", "name": "Mohammad Ali", "email": "finwise20@gmail.com" },
+      "featureList": [
+        "Expense and income tracking with a calculator keypad",
+        "Multiple wallets: bank, cash, credit card, savings, mobile wallets (bKash, Nagad), investment and digital wallets",
+        "Monthly category budgets with alerts",
+        "Savings goals with milestones",
+        "Lent and borrowed money tracking with reminders",
+        "Loan and EMI tracker with repayment schedule",
+        "DPS (Deposit Pension Scheme) installment tracker",
+        "Bill and salary reminders",
+        "Income vs expense charts and category breakdown",
+        "Year vs year, net worth, cash flow forecast and spending heatmap",
+        "PDF reports and CSV export",
+        "Full backup and restore, import from Monefy",
+        "Works 100% offline, no account required",
+        "English and Bangla, 90+ currencies, light and dark themes"
+      ],
+      "privacyPolicy": "https://mohammadalihera.github.io/finwise/privacy-policy/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mohammadalihera.github.io/finwise/#website",
+      "name": "FinWise",
+      "url": "https://mohammadalihera.github.io/finwise/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is FinWise free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. FinWise is free to download on Google Play and every feature is included: budgets, goals, analytics, loans, DPS, reports and backups. There are no ads." } },
+        { "@type": "Question", "name": "Does FinWise need an internet connection?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. FinWise works completely offline. The app does not even request internet permission, so it works the same anywhere, with or without a signal." } },
+        { "@type": "Question", "name": "Where is my financial data stored? Is it safe?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Everything you enter is stored only on your phone. There is no account, no cloud server and no tracking, so nobody else can see your data. You can export a backup file whenever you want." } },
+        { "@type": "Question", "name": "Can I use FinWise in Bangla?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. FinWise is fully available in English and Bangla (বাংলা). You can switch language any time in Settings and every screen, menu and notification changes instantly." } },
+        { "@type": "Question", "name": "Which currencies does FinWise support?",
+          "acceptedAnswer": { "@type": "Answer", "text": "More than 90 currencies, including the Bangladeshi taka, US dollar, euro, British pound, Indian rupee, Saudi riyal, UAE dirham and Malaysian ringgit. FinWise picks the currency for your country when you first open it, and you can change it any time." } },
+        { "@type": "Question", "name": "Can I track bKash, Nagad and other mobile wallets?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add them as mobile wallets next to your bank accounts, cash, credit cards, savings, investments and digital wallets, and transfer money between them." } },
+        { "@type": "Question", "name": "How do I move my FinWise data to a new phone?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Open Export & Import, tap Export all data and save the single backup file somewhere safe such as Google Drive or email. On your new phone, install FinWise, open the Import tab and pick that file." } },
+        { "@type": "Question", "name": "Can I switch from Monefy to FinWise?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Create a data backup in Monefy's settings, then choose that file in FinWise's Export & Import screen. FinWise brings in your accounts, categories, transactions and transfers. Monefy does not include budgets in its backup, so set those up again in FinWise." } },
+        { "@type": "Question", "name": "What is DPS tracking in FinWise?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A DPS (Deposit Pension Scheme) is a bank savings scheme where you deposit a fixed installment every month and receive it back with profit at maturity. FinWise tracks each installment, reminds you the day before it is due, alerts you if one is missed and shows what you will receive at maturity." } },
+        { "@type": "Question", "name": "Is FinWise available for iPhone?",
+          "acceptedAnswer": { "@type": "Answer", "text": "FinWise is currently available for Android phones on Google Play." } }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --bg:#0A0E1A; --bg2:#0D1222; --card:#131829; --elev:#1A2035; --input:#1E2640;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --text:#F4F6FA; --muted:#9AA4B6; --dim:#707A8E;
+  --teal:#00E5AA; --teal2:#00B87A; --violet:#8B5CF6; --amber:#FFC043; --red:#FF4D6A; --blue:#3B82F6; --cyan:#22D3EE;
+  --font:"Plus Jakarta Sans","Hind Siliguri",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --bn:"Hind Siliguri","Plus Jakarta Sans",system-ui,sans-serif;
+  --maxw:1180px;
+  --gutter:24px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+:lang(bn){font-family:var(--bn)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--teal);color:#0A0E1A;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+.icon{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── Gradient text + pills ─────────────────────────── */
+.grad{background:linear-gradient(92deg,var(--a1,#00E5AA),var(--a2,#22D3EE));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--a1,var(--teal));border:1px solid color-mix(in srgb,var(--a1,#00E5AA) 38%,transparent);background:color-mix(in srgb,var(--a1,#00E5AA) 9%,transparent)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+
+/* ── Buttons ───────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:700;font-size:1rem;text-decoration:none;transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--teal);color:#0A0E1A;box-shadow:0 8px 28px -8px rgba(0,229,170,.55)}
+.btn-primary:hover{background:#2bf0bd}
+.btn-ghost{color:var(--text);border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06)}
+.play-badge{display:inline-block;border-radius:12px;transition:transform .15s ease}
+.play-badge:hover{transform:translateY(-1px)}
+.play-badge img{height:56px;width:auto}
+
+/* ── Header ────────────────────────────────────────── */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(10,14,26,.78);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:1.3rem;letter-spacing:-.02em}
+.brand img{width:38px;height:38px;border-radius:10px}
+.brand b{font-weight:800;background:linear-gradient(92deg,#00E5AA,#22D3EE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:26px;margin-left:auto}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+.nav-links a:hover{color:var(--text)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:.92rem}
+
+/* ── Hero ──────────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;padding:72px 0 0}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(640px 420px at 12% -4%,rgba(0,229,170,.17),transparent 62%),
+    radial-gradient(720px 520px at 88% 26%,rgba(139,92,246,.17),transparent 62%),
+    radial-gradient(520px 380px at 60% 100%,rgba(59,130,246,.12),transparent 65%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:30px 30px;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 75%);mask-image:linear-gradient(180deg,#000 0%,transparent 75%)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero-copy{padding-bottom:72px}
+.hero h1{font-size:clamp(2.6rem,1.4rem + 4.4vw,4.6rem);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:22px 0 22px}
+.hero h1 .grad{--a1:#00E5AA;--a2:#22D3EE}
+.lead{font-size:clamp(1.05rem,.98rem + .35vw,1.22rem);color:var(--muted);max-width:560px}
+.lead strong{color:var(--text);font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:32px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;color:var(--muted);font-size:.93rem;font-weight:500}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust .icon{width:18px;height:18px;color:var(--teal);stroke-width:2.4}
+
+.hero-visual{position:relative;display:flex;justify-content:center;align-self:end;min-height:560px}
+.rings{position:absolute;left:50%;top:46%;width:0;height:0;pointer-events:none}
+.rings span{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.07);transform:translate(-50%,-50%)}
+.rings span:nth-child(1){width:440px;height:440px}
+.rings span:nth-child(2){width:640px;height:640px;border-color:rgba(255,255,255,.05)}
+.rings span:nth-child(3){width:860px;height:860px;border-color:rgba(255,255,255,.035)}
+.stage{position:relative;width:360px;align-self:flex-end}
+.stage::before{content:"";position:absolute;inset:8% -12% 20%;background:radial-gradient(closest-side,rgba(0,229,170,.28),transparent);filter:blur(30px);z-index:-1}
+.stage>.phone{width:100%}
+.float{position:absolute;z-index:2;animation:bob 7s ease-in-out infinite}
+.float.d2{animation-delay:-2.3s}.float.d3{animation-delay:-4.6s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.deco{width:76px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.45))}
+.deco-target{top:4%;left:-92px}
+.deco-transfer{top:44%;left:-120px;width:60px}
+.deco-bell{top:-2%;right:-70px;width:66px}
+.deco-coins{bottom:16%;right:-104px;width:84px}
+.mini{background:rgba(19,24,41,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:18px;padding:14px 16px;box-shadow:0 20px 40px -18px rgba(0,0,0,.7);font-size:.82rem;line-height:1.35}
+.mini-saved{top:20%;right:-150px;display:flex;align-items:center;gap:12px}
+.mini-saved .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(0,229,170,.14);color:var(--teal)}
+.mini small{display:block;color:var(--muted);font-size:.78rem}
+.mini strong{font-size:1.15rem;font-weight:700;color:var(--teal);letter-spacing:-.01em}
+.mini-goal{bottom:17%;left:-178px;display:flex;align-items:center;gap:13px;padding-right:20px}
+.ring{--p:72;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#8B5CF6 calc(var(--p)*1%),rgba(255,255,255,.08) 0);flex:none}
+.ring::before{content:"";grid-area:1/1;width:42px;height:42px;border-radius:50%;background:#151a2c}
+.ring span{grid-area:1/1;position:relative;font-weight:700;font-size:.82rem}
+.mini-goal b{display:block;font-size:.95rem;font-weight:700}
+.mini-goal em{font-style:normal;color:#A78BFA;font-weight:600}
+
+/* ── Stats ─────────────────────────────────────────── */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(19,24,41,.7),rgba(10,14,26,.4))}
+.stats ul{display:grid;grid-template-columns:repeat(4,1fr)}
+.stats li{padding:30px 20px;text-align:center}
+.stats li+li{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:clamp(1.9rem,1.5rem + 1.4vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;background:linear-gradient(92deg,#fff,#b9c2d3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{color:var(--muted);font-size:.93rem}
+
+/* ── Sections ──────────────────────────────────────── */
+section{scroll-margin-top:80px}
+.section{padding:112px 0}
+.head{text-align:center;max-width:740px;margin:0 auto 64px}
+.head h2{font-size:clamp(2rem,1.35rem + 2.5vw,3.1rem);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:18px 0 16px}
+.head p{color:var(--muted);font-size:1.08rem}
+
+/* Why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 24px;overflow:hidden}
+.why li::after{content:"";position:absolute;inset:-1px -1px auto;height:120px;background:radial-gradient(160px 90px at 20% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent);pointer-events:none}
+.badge-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 26%,transparent);margin-bottom:20px}
+.why h3{font-size:1.15rem;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+.why p{color:var(--muted);font-size:.97rem}
+
+/* Feature rows */
+.features{display:grid;gap:120px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.feature.flip .f-visual{order:-1}
+.f-copy h3{font-size:clamp(1.9rem,1.35rem + 2vw,2.75rem);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:20px 0 18px}
+.f-copy>p{color:var(--muted);font-size:1.06rem;margin-bottom:26px}
+.checks{display:grid;gap:14px}
+.checks li{display:flex;gap:14px;align-items:flex-start;color:var(--muted);font-size:.99rem}
+.checks li b{color:var(--text);font-weight:600}
+.checks .tick{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;flex:none;margin-top:1px;color:var(--a1);background:color-mix(in srgb,var(--a1) 15%,transparent)}
+.checks .tick .icon{width:15px;height:15px;stroke-width:2.8}
+.f-visual{position:relative;display:flex;justify-content:center;padding-top:56px;border-radius:30px;border:1px solid var(--line);overflow:hidden;
+  background:var(--card);
+  background:radial-gradient(70% 60% at 50% 70%,color-mix(in srgb,var(--a1) 20%,transparent),transparent 70%),linear-gradient(180deg,color-mix(in srgb,var(--a1) 10%,var(--card)),var(--bg2) 85%)}
+.f-visual::before{content:"";position:absolute;left:50%;top:62%;width:560px;height:560px;border-radius:50%;transform:translate(-50%,-50%);border:1px solid color-mix(in srgb,var(--a1) 22%,transparent);box-shadow:0 0 0 90px color-mix(in srgb,var(--a1) 3%,transparent)}
+.f-visual img{position:relative;width:min(310px,78%)}
+
+/* More tools */
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tools li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px;transition:border-color .2s ease,transform .2s ease}
+.tools li:hover{border-color:color-mix(in srgb,var(--c) 45%,transparent);transform:translateY(-2px)}
+.tools .badge-ic{width:44px;height:44px;border-radius:13px;margin-bottom:16px}
+.tools h3{font-size:1.04rem;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+.tools p{color:var(--muted);font-size:.93rem;line-height:1.55}
+
+/* Bangla band */
+.bangla{position:relative;overflow:hidden;border-radius:32px;border:1px solid var(--line);padding:64px 56px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center;
+  background:radial-gradient(500px 300px at 0% 0%,rgba(0,229,170,.16),transparent 70%),radial-gradient(500px 320px at 100% 100%,rgba(255,77,106,.14),transparent 70%),var(--card)}
+.bangla h2{font-family:var(--bn);font-size:clamp(1.9rem,1.3rem + 2.2vw,2.9rem);line-height:1.25;font-weight:700;margin:18px 0 14px}
+.bangla p{color:var(--muted);font-size:1.06rem}
+.bangla p[lang="bn"]{font-size:1.18rem;color:#c9d0dc;margin-bottom:12px}
+.lang-card{justify-self:end;width:100%;max-width:300px;background:var(--bg);border:1px solid var(--line2);border-radius:22px;padding:22px}
+.lang-card small{display:block;font-size:.72rem;letter-spacing:.14em;font-weight:700;color:var(--dim);margin-bottom:12px}
+.lang-opt{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:14px;border:1px solid var(--line);margin-top:10px;font-weight:600}
+.lang-opt span small{display:inline;margin:0;font-size:.82rem;letter-spacing:0;font-weight:500;color:var(--muted)}
+.lang-opt.on{border-color:rgba(0,229,170,.6);background:rgba(0,229,170,.08)}
+.lang-opt i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line2)}
+.lang-opt.on i{border:6px solid var(--teal)}
+
+/* Gallery */
+.gallery{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--gutter) 22px;margin:0 calc(var(--gutter)*-1);scrollbar-width:thin;scrollbar-color:#2a3350 transparent}
+.gallery li{flex:0 0 250px;scroll-snap-align:center}
+@media (min-width:601px){.gallery{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 92%,transparent)}}
+.gallery img{width:100%;border-radius:24px;border:1px solid var(--line2);box-shadow:0 24px 50px -24px rgba(0,0,0,.8)}
+.gallery figcaption{text-align:center;color:var(--muted);font-size:.9rem;font-weight:600;margin-top:12px}
+.swipe-hint{display:none;text-align:center;color:var(--dim);font-size:.85rem;margin-top:4px}
+
+/* Privacy */
+.privacy{position:relative;border-radius:32px;padding:1px;background:linear-gradient(135deg,rgba(0,229,170,.55),rgba(139,92,246,.35) 50%,rgba(255,255,255,.06))}
+.privacy-in{border-radius:31px;background:radial-gradient(600px 300px at 0% 0%,rgba(0,229,170,.12),transparent 70%),var(--bg2);padding:64px 56px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.privacy h2{font-size:clamp(2rem,1.35rem + 2.4vw,3rem);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:18px 0 18px}
+.privacy p{color:var(--muted);font-size:1.06rem}
+.privacy .more{display:inline-flex;align-items:center;gap:8px;margin-top:26px;color:var(--teal);font-weight:700;text-decoration:none}
+.privacy .more:hover{text-decoration:underline}
+.promises{display:grid;gap:14px}
+.promises li{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.promises .badge-ic{--c:#00E5AA;width:42px;height:42px;border-radius:12px;margin:0}
+.promises b{display:block;font-weight:700;margin-bottom:2px}
+.promises span{color:var(--muted);font-size:.95rem}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.steps li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 26px 28px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-weight:800;font-size:1.1rem;color:#0A0E1A;background:linear-gradient(135deg,#00E5AA,#22D3EE);margin-bottom:20px;box-shadow:0 8px 24px -8px rgba(0,229,170,.6)}
+.steps h3{font-size:1.15rem;font-weight:700;margin-bottom:8px}
+.steps p{color:var(--muted);font-size:.97rem}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;transition:border-color .2s ease}
+.faq details[open]{border-color:var(--line2)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 24px;font-weight:600;font-size:1.04rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:9px;background:rgba(0,229,170,.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300E5AA' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 24px 22px;color:var(--muted)}
+
+/* Final CTA */
+.final{text-align:center;position:relative;overflow:hidden;border-radius:32px;border:1px solid var(--line);padding:80px 24px;background:radial-gradient(520px 300px at 50% 0%,rgba(0,229,170,.2),transparent 70%),radial-gradient(500px 300px at 50% 110%,rgba(139,92,246,.18),transparent 70%),var(--card)}
+.final img.app-icon{width:96px;height:96px;margin:0 auto 26px;border-radius:24px;filter:drop-shadow(0 18px 36px rgba(0,229,170,.3))}
+.final h2{font-size:clamp(2rem,1.35rem + 2.5vw,3.1rem);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin-bottom:14px}
+.final p{color:var(--muted);font-size:1.08rem;max-width:560px;margin:0 auto 32px}
+.final .cta-row{justify-content:center;margin-top:0}
+
+/* Footer */
+.site-footer{border-top:1px solid var(--line);margin-top:112px;padding:48px 0 40px;color:var(--muted);font-size:.93rem}
+.foot{display:flex;flex-wrap:wrap;gap:28px 48px;justify-content:space-between;align-items:flex-start}
+.foot .brand{margin-bottom:10px;color:var(--text)}
+.foot-links{display:flex;flex-wrap:wrap;gap:12px 28px}
+.foot-links a{text-decoration:none}
+.foot-links a:hover{color:var(--text)}
+.copy{margin-top:32px;padding-top:22px;border-top:1px solid var(--line);font-size:.85rem;color:var(--dim)}
+
+/* ── Responsive ────────────────────────────────────── */
+@media (max-width:1080px){
+  .why,.tools{grid-template-columns:repeat(2,1fr)}
+  .mini-saved{right:-110px}
+  .mini-goal{left:-120px}
+}
+@media (max-width:920px){
+  .nav-links{display:none}
+  .nav .btn{margin-left:auto}
+  .hero{padding-top:48px}
+  .hero-grid{grid-template-columns:1fr;gap:8px;text-align:center}
+  .hero-copy{padding-bottom:16px}
+  .lead{margin:0 auto}
+  .cta-row,.trust{justify-content:center}
+  .hero-visual{min-height:0}
+  .feature,.feature.flip{grid-template-columns:1fr;gap:40px}
+  .feature.flip .f-visual{order:0}
+  .features{gap:96px}
+  .bangla,.privacy-in{grid-template-columns:1fr;padding:48px 32px}
+  .lang-card{justify-self:start}
+  .steps{grid-template-columns:1fr}
+  .stats ul{grid-template-columns:repeat(2,1fr)}
+  .stats li:nth-child(3){border-left:0}
+  .stats li:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:600px){
+  :root{--gutter:16px}
+  body{font-size:16px}
+  .brand{font-size:1.15rem}
+  .brand img{width:34px;height:34px}
+  .section{padding:84px 0}
+  .head{margin-bottom:44px}
+  .stage{width:270px}
+  .deco{width:54px}
+  .deco-target{left:-54px;top:6%}
+  .deco-transfer{display:none}
+  .deco-bell{right:-46px;width:50px}
+  .deco-coins{right:-50px;width:60px;bottom:22%}
+  .mini{padding:10px 12px;font-size:.74rem}
+  .mini-saved{right:-34px;top:25%}
+  .mini-saved .ic{width:32px;height:32px}
+  .mini strong{font-size:1rem}
+  .mini-goal{left:-34px;bottom:15%}
+  .ring{width:44px;height:44px}.ring::before{width:34px;height:34px}
+  .why,.tools{grid-template-columns:1fr}
+  .f-visual{padding-top:40px;border-radius:24px}
+  .bangla,.privacy-in{padding:40px 22px;border-radius:24px}
+  .privacy{border-radius:25px}.privacy-in{border-radius:24px}
+  .final{padding:60px 20px;border-radius:24px}
+  .gallery li{flex-basis:68vw}
+  .swipe-hint{display:block}
+  .faq summary{padding:18px 18px;font-size:1rem}
+  .faq details p{padding:0 18px 20px}
+  .play-badge img{height:52px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .float{animation:none}
+  .btn,.play-badge,.tools li{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.8 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.7 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10h18M12 3l9 5H3l9-5ZM5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 21h18"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></symbol>
+    <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v11M7.5 9.5 12 14l4.5-4.5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></symbol>
+    <symbol id="i-lang" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c.6 3 2.6 5.6 5 7M11 5c-.8 3.6-3.2 6.4-6.5 8"/><path d="m13 21 4-9 4 9M14.5 18h5"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 14v3c0 1.7 2.7 3 6 3s6-1.3 6-3v-4c0-1.6-2.4-2.9-5.5-3"/></symbol>
+    <symbol id="i-wifioff" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5-2.7M19 12.9a10 10 0 0 0-2.4-1.7"/><path d="M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 10.7 5"/><path d="M12 20h.01"/></symbol>
+    <symbol id="i-useroff" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 11-5.7"/><path d="m16 16 5 5M21 16l-5 5"/></symbol>
+    <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7a12.6 12.6 0 0 1-2.4 3.4M6.6 6.6C4.2 8 2.6 10.2 2 12c1 2.5 5 7 10 7 1.7 0 3.3-.5 4.6-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="./" aria-label="FinWise home">
+      <img src="assets/icon-96.png" width="38" height="38" alt="">
+      <span>Fin<b>Wise</b></span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.ali.finwise" rel="noopener">
+      <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>Get the app
+    </a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ═══ Hero ═══════════════════════════════════════════ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="pill">Expense tracker for Android</span>
+      <h1 id="hero-title">Track every taka.<br><span class="grad">Grow every goal.</span></h1>
+      <p class="lead"><strong>FinWise</strong> is the simple, beautiful way to manage your money. Log expenses in seconds, plan monthly budgets, save toward goals and keep loans, DPS, bills and debts under control. It all works <strong>100% offline</strong>, and your data never leaves your phone.</p>
+      <div class="cta-row">
+        <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.ali.finwise" rel="noopener">
+          <img src="assets/google-play-badge.png" width="188" height="56" alt="Get it on Google Play">
+        </a>
+        <a class="btn btn-ghost" href="#features">Explore features <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="trust" aria-label="Highlights">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Free, no ads</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No sign-up</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Works offline</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>English &amp; <span lang="bn">বাংলা</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-visual">
+      <div class="rings" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="stage">
+        <img class="phone" src="assets/phone-home.webp" srcset="assets/phone-home-sm.webp 400w, assets/phone-home.webp 801w" sizes="(max-width: 600px) 270px, 360px" width="801" height="1244" alt="FinWise home screen showing total balance of ৳145,480, monthly income and expense, budget used at 72% and wallets for City Bank and bKash" fetchpriority="high">
+        <img class="float deco deco-target" src="assets/deco-target.webp" width="200" height="197" alt="" aria-hidden="true">
+        <img class="float deco deco-transfer d2" src="assets/deco-transfer.webp" width="196" height="200" alt="" aria-hidden="true">
+        <img class="float deco deco-bell d3" src="assets/deco-bell.webp" width="200" height="200" alt="" aria-hidden="true">
+        <img class="float deco deco-coins d2" src="assets/deco-coins.webp" width="197" height="200" alt="" aria-hidden="true">
+        <div class="float mini mini-saved d3" aria-hidden="true">
+          <span class="ic"><svg class="icon"><use href="#i-trend"/></svg></span>
+          <span><small>Saved this month</small><strong>+৳36,750</strong></span>
+        </div>
+        <div class="float mini mini-goal" aria-hidden="true">
+          <span class="ring" style="--p:72"><span>72%</span></span>
+          <span><b>New Laptop</b><small>৳72,000 of ৳100,000</small><em>On track</em></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Stats ══════════════════════════════════════════ -->
+<div class="stats">
+  <ul class="wrap">
+    <li><b>100%</b><span>offline &amp; on-device</span></li>
+    <li><b>0</b><span>ads, trackers or accounts</span></li>
+    <li><b>90+</b><span>currencies supported</span></li>
+    <li><b>2</b><span>languages: English &amp; <span lang="bn">বাংলা</span></span></li>
+  </ul>
+</div>
+
+<!-- ═══ Why ════════════════════════════════════════════ -->
+<section class="section" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Why FinWise</span>
+      <h2 id="why-title">A money app you’ll <span class="grad">actually keep using</span></h2>
+      <p>Most budgeting apps are either too basic or too complicated. FinWise is fast enough for every day and deep enough for loans, DPS and net worth.</p>
+    </div>
+    <ul class="why">
+      <li style="--c:#00E5AA">
+        <span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+        <h3>Private by design</h3>
+        <p>FinWise never connects to the internet. There’s no account, no cloud and no ads, so your financial data stays on your phone.</p>
+      </li>
+      <li style="--c:#FFC043">
+        <span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+        <h3>Fast, every single day</h3>
+        <p>A calculator keypad, one-tap Quick Add and smart defaults make logging a spend take seconds, so the habit actually sticks.</p>
+      </li>
+      <li style="--c:#F472B6">
+        <span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>
+        <h3>Made for how you pay</h3>
+        <p>Bank accounts, cash, cards and mobile wallets like bKash and Nagad, plus DPS and loans, in taka or any of 90+ currencies.</p>
+      </li>
+      <li style="--c:#8B5CF6">
+        <span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+        <h3>The whole picture</h3>
+        <p>Spending, budgets, goals, debts, bills, loans and net worth live in one place, so you always know exactly where you stand.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ Features ═══════════════════════════════════════ -->
+<section class="section" id="features" aria-labelledby="features-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Features</span>
+      <h2 id="features-title">Everything you need to <span class="grad">manage your money</span></h2>
+      <p>From the first taka you log to the goal you finally reach, FinWise gives you clear tools that are a pleasure to use.</p>
+    </div>
+
+    <div class="features">
+
+      <article class="feature" id="quick-entry" style="--a1:#34D399;--a2:#A3E635">
+        <div class="f-copy">
+          <span class="pill">Quick entry</span>
+          <h3>Log a spend <span class="grad">in seconds</span></h3>
+          <p>Adding a transaction should never feel like work. Pick expense or income, tap in the amount and choose a category, and you’re done. Your default wallet is already selected.</p>
+          <ul class="checks">
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Built-in calculator keypad:</b> add up a receipt (1,250 + 380) right in the amount field.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Quick Add:</b> your favorite categories sit on the home screen, so a coffee or a rickshaw ride takes one tap.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Custom categories</b> with your own emoji and colors.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Search and filter</b> your history by month or any custom date range.</span></li>
+          </ul>
+        </div>
+        <div class="f-visual">
+          <img src="assets/phone-add.webp" srcset="assets/phone-add-sm.webp 400w, assets/phone-add.webp 801w" sizes="(max-width: 600px) 78vw, 310px" width="801" height="1244" loading="lazy" decoding="async" alt="FinWise Add Transaction screen with an expense of ৳380 typed on the calculator keypad, adding up to ৳1,630, with the Food category selected">
+        </div>
+      </article>
+
+      <article class="feature flip" id="wallets" style="--a1:#F472B6;--a2:#FB923C">
+        <div class="f-copy">
+          <span class="pill">Wallets</span>
+          <h3>All your wallets, <span class="grad">one place</span></h3>
+          <p>Keep every account in view: bank, cash, credit card, savings, mobile wallets like bKash and Nagad, investments and digital wallets. Your total balance updates as you go.</p>
+          <ul class="checks">
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Transfer money</b> between wallets without counting it as spending.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Adjust a balance</b> in one step when it drifts from reality.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Default wallet</b> pre-selected every time you add a transaction.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Money in and money out</b> for each wallet at a glance.</span></li>
+          </ul>
+        </div>
+        <div class="f-visual">
+          <img src="assets/phone-wallets.webp" srcset="assets/phone-wallets-sm.webp 400w, assets/phone-wallets.webp 801w" sizes="(max-width: 600px) 78vw, 310px" width="801" height="1244" loading="lazy" decoding="async" alt="FinWise Wallets screen with a total balance of ৳145,480 across 5 wallets, including a City Bank card and a bKash wallet">
+        </div>
+      </article>
+
+      <article class="feature" id="budgets" style="--a1:#FFC043;--a2:#FF8E53">
+        <div class="f-copy">
+          <span class="pill">Budgets</span>
+          <h3>Budgets that <span class="grad">keep you on track</span></h3>
+          <p>Set a monthly limit for each category. FinWise shows exactly how much you’ve spent, how much is left and what that works out to per day.</p>
+          <ul class="checks">
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Clear progress bars</b> for every category and for your total budget.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Repeat every month</b> automatically, with no re-entering.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Alerts at 90%</b> and the moment a budget is exceeded.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Look back</b> month by month to see how you did.</span></li>
+          </ul>
+        </div>
+        <div class="f-visual">
+          <img src="assets/phone-budget.webp" srcset="assets/phone-budget-sm.webp 400w, assets/phone-budget.webp 801w" sizes="(max-width: 600px) 78vw, 310px" width="801" height="1244" loading="lazy" decoding="async" alt="FinWise Budget screen for October with a total budget of ৳33,000, 72% used, and category budgets for Shopping and Food">
+        </div>
+      </article>
+
+      <article class="feature flip" id="goals" style="--a1:#A78BFA;--a2:#8B5CF6">
+        <div class="f-copy">
+          <span class="pill">Savings goals</span>
+          <h3>Save for what <span class="grad">matters most</span></h3>
+          <p>A new laptop, a Cox’s Bazar trip, an emergency fund. Give each goal a target and a date, add money whenever you can, and watch the progress fill up.</p>
+          <ul class="checks">
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Every contribution</b> recorded against its goal.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Milestone cheers</b> at 50%, 70%, 80% and 90%.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>A confetti celebration</b> the day you hit your target.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Total saved vs. total target</b> across all your goals.</span></li>
+          </ul>
+        </div>
+        <div class="f-visual">
+          <img src="assets/phone-goals.webp" srcset="assets/phone-goals-sm.webp 400w, assets/phone-goals.webp 801w" sizes="(max-width: 600px) 78vw, 310px" width="801" height="1244" loading="lazy" decoding="async" alt="FinWise Savings Goals screen with ৳379,500 saved of ৳910,000, and goals for a New Laptop at 72%, a Cox’s Bazar trip at 65% and an Emergency Fund at 45%">
+        </div>
+      </article>
+
+      <article class="feature" id="analytics" style="--a1:#60A5FA;--a2:#22D3EE">
+        <div class="f-copy">
+          <span class="pill">Analytics</span>
+          <h3>See where every <span class="grad">taka goes</span></h3>
+          <p>Clear charts turn your transactions into answers: how income compares with spending, which categories take the most, and how this month stacks up against the last.</p>
+          <ul class="checks">
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Income vs. expense</b> chart across recent months.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Category breakdown</b> showing what share each category takes.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Smart insights</b> like “Spending is down 12% vs last month”.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Advanced analytics:</b> year vs. year, net worth, cash-flow forecast, spending heatmap and category trends.</span></li>
+          </ul>
+        </div>
+        <div class="f-visual">
+          <img src="assets/phone-analytics.webp" srcset="assets/phone-analytics-sm.webp 400w, assets/phone-analytics.webp 801w" sizes="(max-width: 600px) 78vw, 310px" width="801" height="1244" loading="lazy" decoding="async" alt="FinWise Analytics screen with an income vs expense bar chart from May to October and a category breakdown donut chart with ৳41.8K total spent">
+        </div>
+      </article>
+
+      <article class="feature flip" id="lent-borrowed" style="--a1:#00E5AA;--a2:#2DD4BF">
+        <div class="f-copy">
+          <span class="pill">Lent &amp; borrowed</span>
+          <h3>Never forget <span class="grad">who owes you</span></h3>
+          <p>Lent a friend some money? Borrowed from family? Record it in seconds and FinWise keeps track of what’s still outstanding, so there’s no awkward guessing later.</p>
+          <ul class="checks">
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Pick a person</b> straight from your phone’s contacts.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Partial repayments</b> with a progress bar for each person.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Due-date reminders</b> and overdue alerts.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Record-only mode</b> for old debts that never touched your wallets.</span></li>
+          </ul>
+        </div>
+        <div class="f-visual">
+          <img src="assets/phone-lent.webp" srcset="assets/phone-lent-sm.webp 400w, assets/phone-lent.webp 801w" sizes="(max-width: 600px) 78vw, 310px" width="801" height="1244" loading="lazy" decoding="async" alt="FinWise Lent and Borrowed screen showing ৳13,500 total lent and ৳11,500 total borrowed, with people, due dates and Add Payment buttons">
+        </div>
+      </article>
+
+      <article class="feature" id="bills" style="--a1:#FB923C;--a2:#FFC043">
+        <div class="f-copy">
+          <span class="pill">Bills &amp; reminders</span>
+          <h3>Never miss <span class="grad">a bill again</span></h3>
+          <p>Add your rent, electricity, internet, gas and even salary day once. From the 1st to the 10th of every month, FinWise sends a daily reminder listing the bills that are still due.</p>
+          <ul class="checks">
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Bills to pay</b> and <b>income to receive</b>, side by side.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Turn reminders on or off</b> for each bill.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>A morning summary</b> of what you spent yesterday, by category.</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Scheduled on your phone,</b> so reminders arrive even with no signal.</span></li>
+          </ul>
+        </div>
+        <div class="f-visual">
+          <img src="assets/phone-bills.webp" srcset="assets/phone-bills-sm.webp 400w, assets/phone-bills.webp 801w" sizes="(max-width: 600px) 78vw, 310px" width="801" height="1244" loading="lazy" decoding="async" alt="FinWise Bills and Reminders screen listing salary, home rent, internet, electricity and gas bills with their due days and reminder toggles">
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ More tools ═════════════════════════════════════ -->
+<section class="section" id="more" aria-labelledby="more-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill" style="--a1:#A78BFA">And there’s more</span>
+      <h2 id="more-title">Serious money tools, <span class="grad" style="--a1:#A78BFA;--a2:#22D3EE">kept simple</span></h2>
+      <p>Loans, DPS, reports and backups usually need a spreadsheet. In FinWise they’re a couple of taps away.</p>
+    </div>
+    <ul class="tools">
+      <li style="--c:#3B82F6"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-bank"/></svg></span><h3>Loan &amp; EMI tracker</h3><p>Personal, home, car, education or business loans with a full EMI schedule (reducing balance or flat rate), extra payments and early settlement.</p></li>
+      <li style="--c:#00E5AA"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><h3>DPS tracker</h3><p>Follow your bank DPS installment by installment, get a reminder the day before each one and see what it will pay at maturity.</p></li>
+      <li style="--c:#A78BFA"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span><h3>Net worth &amp; forecast</h3><p>Track assets against liabilities over time and get a cash-flow prediction for next month.</p></li>
+      <li style="--c:#FF4D6A"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><h3>Spending heatmap</h3><p>See which days of the week and times of day you spend the most, and compare years side by side.</p></li>
+      <li style="--c:#FFC043"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><h3>PDF reports</h3><p>Create a professional financial report to save, print or share.</p></li>
+      <li style="--c:#34D399"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg></span><h3>CSV export</h3><p>Raw transaction data for Excel, Google Sheets or your own analysis.</p></li>
+      <li style="--c:#22D3EE"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg></span><h3>Backup &amp; restore</h3><p>Transactions, wallets, budgets, goals, debts, bills and settings, all saved in one file you can restore on a new phone.</p></li>
+      <li style="--c:#FB923C"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-import"/></svg></span><h3>Import from Monefy</h3><p>Switching apps? Bring your accounts, categories, transactions and transfers with you.</p></li>
+      <li style="--c:#F472B6"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span><h3>Smart notifications</h3><p>Budget alerts, goal milestones, EMI and DPS reminders, a weekly report and a month-end wrap-up. Each one can be switched off.</p></li>
+      <li style="--c:#8A94A6"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-theme"/></svg></span><h3>Light &amp; dark themes</h3><p>A deep-navy dark mode that’s easy on the eyes, a bright light theme, or follow your phone’s setting.</p></li>
+      <li style="--c:#00E5AA"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-lang"/></svg></span><h3>English &amp; <span lang="bn">বাংলা</span></h3><p>Switch every screen, menu and reminder to Bangla instantly, and back again any time.</p></li>
+      <li style="--c:#FFC043"><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-coins"/></svg></span><h3>90+ currencies</h3><p>Taka, dollar, euro, pound, rupee, riyal, dirham, ringgit and more, picked automatically for your country.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ Bangla ═════════════════════════════════════════ -->
+<section class="wrap" aria-labelledby="bn-title">
+  <div class="bangla">
+    <div>
+      <span class="pill" lang="bn">সম্পূর্ণ বাংলায়</span>
+      <h2 id="bn-title" lang="bn">প্রতিটি টাকার হিসাব রাখুন, এখন বাংলায়</h2>
+      <p lang="bn">আয়-খরচের হিসাব, বাজেট, সঞ্চয়ের লক্ষ্য, ধার দেওয়া-নেওয়া, লোন ও ডিপিএস: সব এক অ্যাপে। এক ট্যাপেই পুরো অ্যাপ বাংলায়।</p>
+      <p>FinWise speaks your language. Switch the entire app to Bangla in one tap: every screen, menu and reminder.</p>
+    </div>
+    <div class="lang-card" aria-hidden="true">
+      <small>LANGUAGE</small>
+      <div class="lang-opt"><span>English <small>(United States)</small></span><i></i></div>
+      <div class="lang-opt on"><span lang="bn">বাংলা <small>(বাংলাদেশ)</small></span><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Screenshots ════════════════════════════════════ -->
+<section class="section" id="screenshots" aria-labelledby="shots-title">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill" style="--a1:#22D3EE">Screenshots</span>
+      <h2 id="shots-title">Designed to be <span class="grad">a joy to use</span></h2>
+      <p>A calm, deep-navy interface with clear numbers, friendly colors and charts that make sense at a glance.</p>
+    </div>
+    <ul class="gallery" aria-label="FinWise app screenshots">
+      <li><figure><img src="assets/shot-home.webp" width="540" height="960" loading="lazy" decoding="async" alt="Dashboard: your money at a glance, with balance, income, spending and budgets on one home screen"><figcaption>Dashboard</figcaption></figure></li>
+      <li><figure><img src="assets/shot-add.webp" width="540" height="960" loading="lazy" decoding="async" alt="Quick entry: log a spend in seconds with a built-in calculator keypad"><figcaption>Quick entry</figcaption></figure></li>
+      <li><figure><img src="assets/shot-budget.webp" width="540" height="960" loading="lazy" decoding="async" alt="Budgets that keep you on track, with monthly limits per category"><figcaption>Budgets</figcaption></figure></li>
+      <li><figure><img src="assets/shot-goals.webp" width="540" height="960" loading="lazy" decoding="async" alt="Savings goals: save for what matters most and watch your savings grow"><figcaption>Savings goals</figcaption></figure></li>
+      <li><figure><img src="assets/shot-analytics.webp" width="540" height="960" loading="lazy" decoding="async" alt="Analytics: see where every taka goes with clear charts and insights"><figcaption>Analytics</figcaption></figure></li>
+      <li><figure><img src="assets/shot-wallets.webp" width="540" height="960" loading="lazy" decoding="async" alt="Wallets: bank, bKash, cash and cards in one place with transfers between them"><figcaption>Wallets</figcaption></figure></li>
+      <li><figure><img src="assets/shot-lent.webp" width="540" height="960" loading="lazy" decoding="async" alt="Lent and borrowed: never forget who owes you, with partial repayments and due dates"><figcaption>Lent &amp; borrowed</figcaption></figure></li>
+      <li><figure><img src="assets/shot-bills.webp" width="540" height="960" loading="lazy" decoding="async" alt="Bills and reminders: monthly reminders for rent, utilities and salary day"><figcaption>Bills &amp; reminders</figcaption></figure></li>
+    </ul>
+    <p class="swipe-hint" aria-hidden="true">Swipe to see more →</p>
+  </div>
+</section>
+
+<!-- ═══ Privacy ════════════════════════════════════════ -->
+<section class="wrap" id="privacy" aria-labelledby="privacy-title">
+  <div class="privacy">
+    <div class="privacy-in">
+      <div>
+        <span class="pill">Privacy first</span>
+        <h2 id="privacy-title">Your money stays <span class="grad">on your phone</span></h2>
+        <p>Most finance apps want an account, a cloud sync and your data. FinWise needs none of that. The app doesn’t even ask for internet access, so your balances, transactions and notes can’t leave your device.</p>
+        <a class="more" href="privacy-policy/">Read the privacy policy <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="promises">
+        <li><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-wifioff"/></svg></span><span><b>No internet access</b>The app has no internet permission at all.</span></li>
+        <li><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-useroff"/></svg></span><span><b>No account or sign-up</b>Open the app and start. No email, no password.</span></li>
+        <li><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-eyeoff"/></svg></span><span><b>No ads, analytics or tracking</b>Nothing is collected, sold or shared.</span></li>
+        <li><span class="badge-ic"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg></span><span><b>You own your backups</b>Export everything to one file, whenever you choose.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ How it works ═══════════════════════════════════ -->
+<section class="section" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Get started</span>
+      <h2 id="how-title">Up and running <span class="grad">in under a minute</span></h2>
+      <p>No forms, no bank logins, no learning curve.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Install &amp; make it yours</h3><p>Download FinWise free from Google Play, choose English or Bangla and confirm your currency. It’s already picked for your country.</p></li>
+      <li><h3>Add your wallets</h3><p>Add your bank account, cash, bKash or card with its current balance. Add as many as you like.</p></li>
+      <li><h3>Log, plan &amp; grow</h3><p>Log spending as it happens. Budgets, goals, charts and insights build themselves as you go.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══ FAQ ════════════════════════════════════════════ -->
+<section class="section" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">FAQ</span>
+      <h2 id="faq-title">Questions, <span class="grad">answered</span></h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Is FinWise free?</summary>
+        <p>Yes. FinWise is free to download on Google Play and every feature is included: budgets, goals, analytics, loans, DPS, reports and backups. There are no ads.</p>
+      </details>
+      <details>
+        <summary>Does FinWise need an internet connection?</summary>
+        <p>No. FinWise works completely offline. The app doesn’t even request internet permission, so it works the same anywhere, with or without a signal.</p>
+      </details>
+      <details>
+        <summary>Where is my financial data stored? Is it safe?</summary>
+        <p>Everything you enter is stored only on your phone. There’s no account, no cloud server and no tracking, so nobody else can see your data. You can export a backup file whenever you want.</p>
+      </details>
+      <details>
+        <summary>Can I use FinWise in Bangla?</summary>
+        <p>Yes. FinWise is fully available in English and Bangla (<span lang="bn">বাংলা</span>). You can switch language any time in Settings, and every screen, menu and notification changes instantly.</p>
+      </details>
+      <details>
+        <summary>Which currencies does FinWise support?</summary>
+        <p>More than 90 currencies, including the Bangladeshi taka (৳), US dollar, euro, British pound, Indian rupee, Saudi riyal, UAE dirham and Malaysian ringgit. FinWise picks the currency for your country when you first open it, and you can change it any time.</p>
+      </details>
+      <details>
+        <summary>Can I track bKash, Nagad and other mobile wallets?</summary>
+        <p>Yes. Add them as mobile wallets next to your bank accounts, cash, credit cards, savings, investments and digital wallets, and transfer money between them.</p>
+      </details>
+      <details>
+        <summary>How do I move my FinWise data to a new phone?</summary>
+        <p>Open <b>Export &amp; Import</b>, tap <b>Export all data</b> and save the single backup file somewhere safe, such as Google Drive or your email. On your new phone, install FinWise, open the Import tab and pick that file.</p>
+      </details>
+      <details>
+        <summary>Can I switch from Monefy to FinWise?</summary>
+        <p>Yes. Create a data backup in Monefy’s settings, then choose that file in FinWise’s Export &amp; Import screen. FinWise brings in your accounts, categories, transactions and transfers. Monefy doesn’t include budgets in its backup, so set those up again in FinWise.</p>
+      </details>
+      <details>
+        <summary>What is DPS tracking in FinWise?</summary>
+        <p>A DPS (Deposit Pension Scheme) is a bank savings scheme where you deposit a fixed installment every month and receive it back with profit at maturity. FinWise tracks each installment, reminds you the day before it’s due, alerts you if one is missed and shows what you’ll receive at maturity.</p>
+      </details>
+      <details>
+        <summary>Is FinWise available for iPhone?</summary>
+        <p>FinWise is currently available for Android phones on Google Play.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Final CTA ══════════════════════════════════════ -->
+<section class="wrap" aria-labelledby="cta-title">
+  <div class="final">
+    <img class="app-icon" src="assets/icon-192.png" width="96" height="96" loading="lazy" alt="FinWise app icon">
+    <h2 id="cta-title">Take control of <span class="grad">your money today</span></h2>
+    <p>Download FinWise free and always know where every taka goes. It’s private, offline and ready in under a minute.</p>
+    <div class="cta-row">
+      <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.ali.finwise" rel="noopener">
+        <img src="assets/google-play-badge.png" width="188" height="56" loading="lazy" alt="Get it on Google Play">
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="./" aria-label="FinWise home">
+          <img src="assets/icon-96.png" width="38" height="38" loading="lazy" alt="">
+          <span>Fin<b>Wise</b></span>
+        </a>
+        <p>Track · Save · Grow</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#faq">FAQ</a>
+        <a href="privacy-policy/">Privacy Policy</a>
+        <a href="https://play.google.com/store/apps/details?id=com.ali.finwise" rel="noopener">Google Play</a>
+        <a href="mailto:finwise20@gmail.com">Contact</a>
+      </nav>
+    </div>
+    <p class="copy">© 2026 FinWise by Mohammad Ali. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </div>
+</footer>
+</body>
+</html>
